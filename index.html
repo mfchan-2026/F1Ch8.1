@@ -6,18 +6,18 @@
   <title>直角坐標系簡介 | Introduction to Rectangular Coordinate System</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --ink: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
       --sky: #0284c7;
       --sky-dark: #0369a1;
       --sky-light: #e0f2fe;
-      --rose: #e11d48;
-      --rose-light: #ffe4e6;
       --emerald: #059669;
       --emerald-light: #d1fae5;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
       --amber: #d97706;
       --amber-light: #fef3c7;
       --indigo: #4f46e5;
@@ -26,2520 +26,2274 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      margin: 0;
-      padding: 0;
+      touch-action: manipulation;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
       overflow-x: hidden;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      outline: none;
-      transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
+    .hidden { display: none !important; }
 
-    button:active {
-      transform: scale(0.96);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* TOP NAVIGATION BAR (MINIMALIST TITLE ONLY) */
+    /* Top Header */
     header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: var(--sky);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #fff;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.3);
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 18px;
+      margin: 0;
+      font-size: 17px;
       font-weight: 900;
-      line-height: 1.2;
-      color: var(--text);
+      color: var(--ink);
+      letter-spacing: -0.01em;
     }
 
-    .header-actions {
+    .toolbar-group {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .btn-pill {
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
     }
 
-    .btn-home {
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid var(--border);
-    }
-
-    .btn-home:hover {
-      background: #e2e8f0;
-    }
-
-    .btn-teacher {
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
-      color: #475569;
-      border: 1px solid var(--border);
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
     }
 
-    .btn-teacher.active {
-      background: var(--indigo);
-      color: #fff;
-      border-color: var(--indigo);
-    }
-
-    .btn-hint {
-      background: var(--amber-light);
+    .tool-btn:hover { background: #e2e8f0; }
+    .tool-btn.active-demo {
+      background: #fef3c7;
+      border-color: #f59e0b;
       color: #92400e;
-      border: 1px solid #fcd34d;
     }
 
-    .btn-mute {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-    }
-
-    .btn-lang {
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
       background: var(--sky);
       color: #fff;
-    }
-
-    /* TEACHER DEMO BAR (GROUPED FOR 20 QUESTIONS) */
-    #teacher-bar {
-      background: #1e1b4b;
-      color: #fff;
-      padding: 8px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       font-size: 12px;
-    }
-
-    .teacher-groups {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .t-group {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 3px 6px;
-      border-radius: 8px;
-    }
-
-    .t-group-lbl {
-      font-size: 11px;
       font-weight: 800;
-      color: #a5b4fc;
-      margin-right: 4px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.3);
     }
+    .lang-btn:hover { background: var(--sky-dark); }
 
-    .teacher-q-btn {
-      padding: 4px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      background: #3730a3;
-      color: #fff;
-    }
-
-    .teacher-q-btn.current {
-      background: #fbbf24;
-      color: #0f172a;
-    }
-
-    /* MAIN CONTAINER */
+    /* Main Container */
     main {
-      flex: 1;
-      width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 12px 14px;
+      min-height: calc(100dvh - 54px);
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    /* START SCREEN (MINIMALIST CENTER TITLE ONLY, NO BOOK/PAGE/SUBTITLE) */
-    .start-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 32px 24px;
-      max-width: 740px;
+    /* Home Screen Card */
+    .home-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+      padding: 26px 24px;
+      max-width: 920px;
       width: 100%;
-      margin: auto;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      margin: 0 auto;
+      animation: fadePop 0.25s ease-out;
     }
 
-    .start-title {
-      font-size: 30px;
-      font-weight: 900;
-      margin-bottom: 24px;
-      line-height: 1.25;
+    .home-hero-title {
       text-align: center;
-      color: var(--text);
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 18px 0;
+      letter-spacing: -0.02em;
     }
 
-    .stage-grid {
+    /* Scoring Rules Box on Home */
+    .scoring-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .scoring-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 14px;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .scoring-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 26px;
+      gap: 10px;
     }
 
-    @media (max-width: 640px) {
-      .stage-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 680px) {
+      .scoring-grid { grid-template-columns: 1fr; }
     }
 
-    .stage-box {
-      background: #f8fafc;
+    .score-rule-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-rule-pts {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .score-rule-desc {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* 3 Level Cards Grid */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .levels-grid { grid-template-columns: 1fr; }
+    }
+
+    .level-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
       text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .stage-box .tag {
+    .level-card:hover {
+      border-color: var(--sky);
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.1);
+    }
+
+    .lvl-meta {
       font-size: 12px;
       font-weight: 800;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .stage-box .name {
+    .lvl-title {
       font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      color: var(--text);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 6px 0;
     }
 
-    .stage-box .sub {
-      font-size: 12px;
-      color: var(--muted);
+    .lvl-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin: 0;
       line-height: 1.45;
     }
 
-    .btn-primary {
-      width: 100%;
-      padding: 16px 24px;
-      border-radius: 14px;
-      background: var(--sky);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary:hover {
-      background: var(--sky-dark);
-    }
-
-    .btn-secondary {
-      padding: 14px 20px;
-      border-radius: 14px;
-      background: #e2e8f0;
-      color: #1e293b;
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* GAME SCREEN */
-    #screen-game {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hud-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .hud-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stage-badge {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--sky-light);
-      color: var(--sky-dark);
+    .lvl-cta {
       font-size: 12px;
       font-weight: 800;
-    }
-
-    .qnum-text {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .dots-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .dots-group {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 6px;
-      background: #f8fafc;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      transition: transform 0.15s ease;
-    }
-
-    .dot.active {
-      background: var(--sky);
-      transform: scale(1.3);
-      box-shadow: 0 0 0 2px #bae6fd;
-    }
-
-    .dot.pass {
-      background: var(--emerald);
-    }
-
-    .dot.fail {
-      background: #fb7185;
-    }
-
-    .hud-score {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .hud-score strong {
-      font-size: 18px;
-      font-weight: 900;
       color: var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
     }
 
-    /* TWO-COLUMN WORKSPACE */
-    .workspace {
+    .start-all-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .start-all-btn:hover { filter: brightness(1.05); }
+    .start-all-btn:active { transform: scale(0.99); }
+
+    /* Split-Screen Gameplay Layout (iPad Landscape Zero-Scroll) */
+    .play-grid {
       display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 12px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
       align-items: stretch;
+      width: 100%;
     }
 
-    @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 820px) {
+      .play-grid { grid-template-columns: 1fr; }
     }
 
-    .canvas-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
+    .panel-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
     }
 
-    .canvas-top-bar {
+    /* Square SVG Canvas Container */
+    .canvas-frame {
       width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      min-height: 28px;
-    }
-
-    .scale-alert {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--amber-light);
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 800;
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    .canvas-hint-text {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* STRICT 1:1 SQUARE CONTAINER SO ALL 4 QUADRANTS & NEGATIVE Y-AXIS ARE 100% VISIBLE */
-    .canvas-square-container {
-      width: 100%;
-      max-width: 500px;
+      max-width: 470px;
       aspect-ratio: 1 / 1;
-      position: relative;
-      border: 2px solid #94a3b8;
-      border-radius: 12px;
-      overflow: hidden;
+      margin: 0 auto;
       background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      padding: 4px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+      position: relative;
+      user-select: none;
+    }
+
+    .canvas-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
       touch-action: none;
     }
 
-    #grid-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
+    .svg-halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 5.5px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
     }
 
-    .canvas-legend {
-      width: 100%;
+    .svg-halo-sm {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    /* Progress Bar Dots */
+    .progress-bar-wrap {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
     }
 
-    .legend-items {
-      display: flex;
-      gap: 12px;
-    }
-
-    .legend-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 4px;
-    }
-
-    /* RIGHT CONTROL PANEL */
-    .control-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .q-meta {
+    .q-dots {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      padding: 0;
+    }
+
+    .q-dot.demo-clickable { cursor: pointer; }
+    .q-dot.demo-clickable:hover { outline: 2px solid #f59e0b; }
+    .q-dot.current { background: var(--sky); color: #fff; box-shadow: 0 0 0 3px #bae6fd; }
+    .q-dot.pts10 { background: var(--emerald); color: #fff; }
+    .q-dot.pts5 { background: #f59e0b; color: #fff; }
+    .q-dot.pts0 { background: var(--rose); color: #fff; }
+
+    /* Scale Reminder Banner */
+    .scale-banner {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .q-tag {
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .scale-normal { background: #f1f5f9; color: #475569; }
+    .scale-alert { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
-    .attempt-badge {
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .att-1 { background: var(--emerald-light); color: #065f46; }
-    .att-2 { background: var(--amber-light); color: #92400e; }
-    .att-done { background: #e2e8f0; color: #334155; }
-
-    .q-title {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.4;
-      margin-bottom: 6px;
+    .q-prompt {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.45;
+      margin: 0 0 4px 0;
     }
 
     .q-sub {
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.45;
+      font-size: 12.5px;
+      color: #64748b;
+      margin: 0 0 10px 0;
+      font-weight: 600;
     }
 
-    /* STAGE 3 TRACKER */
-    .s3-tracker {
-      margin-top: 10px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .s3-tracker-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #92400e;
-      margin-bottom: 6px;
-    }
-
-    .s3-pills {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .s3-pill {
-      padding: 5px 2px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .s3-pill.done { background: var(--emerald); color: #fff; }
-    .s3-pill.active { background: var(--sky); color: #fff; }
-
-    /* DIAGNOSTIC FEEDBACK */
-    .feedback-box {
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 13px;
-      line-height: 1.45;
-      border: 1px solid;
-    }
-
-    .fb-correct { background: var(--emerald-light); border-color: #6ee7b7; color: #064e3b; }
-    .fb-retry { background: var(--amber-light); border-color: #fcd34d; color: #78350f; }
-    .fb-wrong { background: var(--rose-light); border-color: #fda4af; color: #881337; }
-
-    .fb-title {
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    /* PLOT CONFIRM PANEL (NO CURRENT COORDINATE DISPLAY) */
-    .plot-panel {
+    /* Level 3 Step Checklist */
+    .l3-steps {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: auto 0;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .sight-guide-box {
+    .l3-step-pill {
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1.5px solid #cbd5e1;
       background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      font-size: 13px;
-      color: #334155;
-      line-height: 1.5;
-    }
-
-    .btn-confirm {
-      width: 100%;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--sky);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
-    }
-
-    /* CUSTOM TOUCH KEYPAD (INTEGERS ONLY - NO DECIMAL BUTTON) */
-    .keypad-panel {
+      color: #475569;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: auto 0;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .coord-display-row {
+    .l3-step-pill.active {
+      border-color: var(--sky);
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+
+    .l3-step-pill.done {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    /* Coordinate Input Boxes */
+    .coord-input-bar {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
     }
 
-    .paren {
+    .coord-paren {
       font-size: 22px;
       font-weight: 900;
-      color: #94a3b8;
+      color: #334155;
     }
 
     .coord-box {
-      flex: 1;
-      padding: 9px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #fff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px;
-      font-weight: 900;
+      width: 78px;
+      height: 42px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
       text-align: center;
+      font-size: 19px;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.12s ease;
     }
 
-    .coord-box.active-x {
+    .coord-box.focused {
       border-color: var(--sky);
       background: #f0f9ff;
-      color: var(--sky-dark);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
     }
 
-    .coord-box.active-y {
-      border-color: var(--rose);
-      background: #fff1f2;
-      color: var(--rose);
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.26s ease-in-out; }
+
+    /* Compact Custom Touch Keypad (Zero-Scroll Guaranteed) */
+    .keypad-wrap {
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .keypad-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .k-btn {
-      padding: 14px 6px;
-      border-radius: 11px;
-      background: #f1f5f9;
-      color: var(--text);
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .k-btn:hover { background: #e2e8f0; }
-    .k-minus { background: var(--rose-light); color: var(--rose); font-size: 22px; }
-    .k-back { background: #e2e8f0; color: #334155; font-size: 14px; }
-    .k-submit {
-      grid-column: span 4;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 16px;
-    }
-
-    .btn-next {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      background: var(--indigo);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
-    }
-
-    /* RESULT SCREEN (MAX 200 POINTS, NO STUDENT INFO) */
-    .result-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      max-width: 820px;
-      width: 100%;
-      margin: auto;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    }
-
-    .cert-wrap {
-      max-width: 580px;
-      margin: 16px auto;
-      border: 2px solid #94a3b8;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #f8fafc;
-    }
-
-    #certificate-canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .result-actions {
+      height: 40px;
+      border-radius: 10px;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #475569;
+      transition: transform 0.05s ease, filter 0.08s ease;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .review-toggle {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
     }
 
-    .review-list {
+    .k-btn:active, .k-btn.pressed {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: none;
+      filter: brightness(0.9);
+    }
+
+    .k-btn.sign { background: #e0f2fe; color: #0369a1; }
+    .k-btn.back { background: #ffe4e6; color: #be123c; }
+
+    .keypad-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6px;
+    }
+
+    .k-clear-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .k-submit-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #065f46;
+    }
+    .k-submit-btn:hover { background: #047857; }
+
+    /* Feedback & Step Explanation Card */
+    .feedback-box {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 2px solid;
+      margin-top: 6px;
+      animation: fadePop 0.2s ease-out;
+    }
+
+    .fb-correct { background: #ecfdf5; border-color: #34d399; color: #064e3b; }
+    .fb-retry { background: #fffbeb; border-color: #fbbf24; color: #78350f; }
+    .fb-wrong { background: #fff1f2; border-color: #fda4af; color: #881337; }
+
+    .fb-title {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fb-body {
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .next-btn {
       margin-top: 10px;
-      max-height: 320px;
-      overflow-y: auto;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--sky);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .next-btn:hover { background: var(--sky-dark); }
+
+    /* Summary Screen */
+    .summary-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadePop 0.25s ease-out;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 600px) {
+      .cert-stats { grid-template-columns: 1fr; }
+    }
+
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-lbl { font-size: 11.5px; font-weight: 800; color: #64748b; margin-bottom: 4px; }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--ink); }
+
+    .sum-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .sum-actions { grid-template-columns: 1fr; }
+    }
+
+    .action-btn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-slate { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+
+    /* Mistake List */
+    .mistake-list {
+      margin-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
-    .review-item {
+    .mistake-item {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
-    /* MODAL */
+    /* Modals (Hint Card & Confirm Home) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      z-index: 50;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-box {
-      background: #fff;
-      border-radius: 18px;
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px;
       max-width: 460px;
       width: 100%;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+      animation: fadePop 0.18s ease-out;
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .hint-rule {
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .modal-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP NAVIGATION BAR (ONLY DISPLAYS 直角坐標系簡介) -->
+  <!-- TOP NAVIGATION BAR -->
   <header>
-    <div class="brand">
-      <div class="brand-icon">(x,y)</div>
-      <div id="ui-app-title" class="brand-title">直角坐標系簡介</div>
-    </div>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">(x,y)</div>
+        <h1 class="brand-title" data-i18n="appTitle">直角坐標系簡介</h1>
+      </div>
 
-    <div class="header-actions">
-      <button id="btn-home" class="btn-pill btn-home hidden" onclick="requestGoHome()">
-        <span>🏠</span><span id="ui-home-lbl">返回首頁</span>
-      </button>
-      <button id="btn-teacher" class="btn-pill btn-teacher" onclick="toggleTeacherMode()">
-        <span>👩‍🏫</span><span id="ui-teacher-lbl">教師示範</span>
-      </button>
-      <button class="btn-pill btn-hint" onclick="toggleHintModal(true)">
-        <span>💡</span><span id="ui-hint-lbl">溫習小錦囊</span>
-      </button>
-      <button id="btn-mute" class="btn-pill btn-mute" onclick="toggleMute()" aria-label="Sound">🔊</button>
-      <button class="btn-pill btn-lang" onclick="toggleLanguage()">
-        <span id="ui-lang-lbl">English</span>
-      </button>
+      <div class="toolbar-group">
+        <div id="live-score-pill" class="pill-badge hidden">
+          <span>🏆</span>
+          <span id="live-score-text">0 / 200</span>
+        </div>
+
+        <button class="tool-btn" onclick="openHintModal()">
+          <span>💡</span>
+          <span data-i18n="tipsBtn">溫習小錦囊</span>
+        </button>
+
+        <button id="btn-demo-toggle" class="tool-btn" onclick="toggleDemoMode()">
+          <span>🎓</span>
+          <span data-i18n="demoBtn">教師示範</span>
+        </button>
+
+        <button id="btn-mute" class="tool-btn" onclick="toggleMute()" title="Sound">
+          <span id="mute-icon">🔊</span>
+        </button>
+
+        <button id="btn-home" class="tool-btn hidden" onclick="requestGoHome()">
+          <span>🏠</span>
+          <span data-i18n="homeBtn">首頁</span>
+        </button>
+
+        <button class="lang-btn" onclick="toggleLang()">
+          <span id="lang-label">English</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- TEACHER DEMO BAR (GROUPED BY STAGE: 1-8, 9-16, 17-20) -->
-  <div id="teacher-bar" class="hidden">
-    <div style="font-weight:800;">
-      <span style="color:#fbbf24;">👩‍🏫 TEACHER DEMO</span>
-    </div>
-    <div id="teacher-groups" class="teacher-groups"></div>
-  </div>
-
-  <!-- MAIN CONTAINER -->
   <main>
+    <!-- ==================== SCREEN 1: HOME MENU ==================== -->
+    <section id="screen-home" class="home-card">
+      <h2 class="home-hero-title" data-i18n="appTitle">直角坐標系簡介</h2>
 
-    <!-- SCREEN 1: MINIMALIST HOME SCREEN (ONLY CENTER TITLE + 3 LEVEL CARDS + START BUTTON) -->
-    <section id="screen-start" class="start-card">
-      <h1 id="ui-start-title" class="start-title">直角坐標系簡介</h1>
-
-      <div class="stage-grid">
-        <div class="stage-box">
-          <div class="tag" style="color:var(--sky);" id="ui-s1-tag">第 1 關（8 題 • 80 分）</div>
-          <div class="name" id="ui-s1-name">寫點：讀出坐標</div>
-          <div class="sub" id="ui-s1-sub">覆蓋四個象限、x 軸與負 y 軸上的點，以及不同坐標軸標度</div>
+      <!-- SCORING RULES CARD -->
+      <div class="scoring-box">
+        <div class="scoring-header">
+          <span data-i18n="scoringTitle">📋 計分說明</span>
+          <span data-i18n="totalCap">總滿分：20 題 • 200 分</span>
         </div>
-        <div class="stage-box">
-          <div class="tag" style="color:var(--rose);" id="ui-s2-tag">第 2 關（8 題 • 80 分）</div>
-          <div class="name" id="ui-s2-name">標點：點擊定位</div>
-          <div class="sub" id="ui-s2-sub">根據指定整數坐標在四象限、坐標軸及不同標度網格標點</div>
-        </div>
-        <div class="stage-box">
-          <div class="tag" style="color:var(--amber);" id="ui-s3-tag">第 3 關（4 題 • 40 分）</div>
-          <div class="name" id="ui-s3-name">海盜尋寶連線</div>
-          <div class="sub" id="ui-s3-sub">依序標出端點連線並找出兩線段的整數交點坐標</div>
+        <div class="scoring-grid">
+          <div class="score-rule-item">
+            <span style="font-size:20px;">🌟</span>
+            <div>
+              <div class="score-rule-pts" style="color:#059669;" data-i18n="rule1Pts">+10 分（第一次答對）</div>
+              <div class="score-rule-desc" data-i18n="rule1Desc">直接答對獲得該題全部 10 分</div>
+            </div>
+          </div>
+          <div class="score-rule-item">
+            <span style="font-size:20px;">💡</span>
+            <div>
+              <div class="score-rule-pts" style="color:#d97706;" data-i18n="rule2Pts">+5 分（第二次答對）</div>
+              <div class="score-rule-desc" data-i18n="rule2Desc">首次答錯觸發視覺提示與診斷，修正後得 5 分</div>
+            </div>
+          </div>
+          <div class="score-rule-item">
+            <span style="font-size:20px;">📖</span>
+            <div>
+              <div class="score-rule-pts" style="color:#e11d48;" data-i18n="rule3Pts">0 分（兩次皆錯）</div>
+              <div class="score-rule-desc" data-i18n="rule3Desc">顯示標準答案與清晰圖解後進入下一題</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="startGame()">
-        🚀 <span id="ui-btn-start">開始挑戰 / Start Challenge</span>
+      <!-- 3 CLICKABLE LEVEL CARDS -->
+      <div id="home-levels-grid" class="levels-grid"></div>
+
+      <!-- FULL CHALLENGE START BUTTON -->
+      <button class="start-all-btn" onclick="startChallenge('all')" data-i18n="startAllBtn">
+        🚀 開始挑戰（全套 20 題 • 200 分） / Start Challenge
       </button>
     </section>
 
-    <!-- SCREEN 2: ACTIVE GAMEPLAY -->
-    <section id="screen-game" class="hidden">
-      <div class="hud-bar">
-        <div class="hud-left">
-          <span id="hud-stage" class="stage-badge">第 1 關：寫點（讀出坐標）</span>
-          <span id="hud-qnum" class="qnum-text">第 1 / 20 題</span>
-        </div>
-        <div id="hud-dots" class="dots-wrap"></div>
-        <div class="hud-score">
-          <span id="ui-score-lbl">目前得分</span>: <strong id="hud-score">0</strong> / 200
-        </div>
-      </div>
+    <!-- ==================== SCREEN 2: SPLIT-SCREEN GAMEPLAY ==================== -->
+    <section id="screen-play" class="hidden">
+      <div class="play-grid">
 
-      <div class="workspace">
-        <!-- LEFT: STRICT 1:1 SQUARE CARTESIAN GRID -->
-        <div class="canvas-panel">
-          <div class="canvas-top-bar">
-            <span id="scale-alert" class="scale-alert hidden">⚠️ 注意坐標軸刻度！</span>
-            <span id="canvas-hint" class="canvas-hint-text">👀 觀察坐標平面上的標記點</span>
+        <!-- LEFT COLUMN: 1:1 SQUARE COORDINATE CANVAS -->
+        <div class="panel-card" style="justify-content:center;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span id="canvas-header-lbl" style="font-size:12.5px;font-weight:800;color:#0284c7;">📍 直角坐標平面</span>
+            <span id="canvas-scale-lbl" style="font-size:12px;font-weight:800;color:#475569;">1 格 = 1 單位</span>
           </div>
-
-          <div id="canvas-container" class="canvas-square-container">
-            <canvas id="grid-canvas"></canvas>
-          </div>
-
-          <div class="canvas-legend">
-            <div class="legend-items">
-              <span><i class="legend-dot" style="background:var(--sky);"></i><span id="ui-leg-x">x 軸 (水平左右)</span></span>
-              <span><i class="legend-dot" style="background:var(--rose);"></i><span id="ui-leg-y">y 軸 (垂直上下)</span></span>
-            </div>
-            <span id="ui-canvas-tip">沿準星虛線對齊坐標軸刻度</span>
-          </div>
+          <div id="canvas-frame" class="canvas-frame"></div>
         </div>
 
-        <!-- RIGHT: QUESTION & TOUCH CONTROLS -->
-        <div class="control-panel">
+        <!-- RIGHT COLUMN: PROMPT, INPUTS, TOUCH KEYPAD & FEEDBACK -->
+        <div class="panel-card">
           <div>
-            <div class="q-meta">
-              <span id="q-tag" class="q-tag">寫點：讀出坐標</span>
-              <span id="q-attempt" class="attempt-badge att-1">第 1 次嘗試 (10 分)</span>
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrap">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="play-lvl-badge" style="padding:3px 9px;border-radius:8px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:900;">第 1 關</span>
+                <span id="play-q-num" style="font-size:13px;font-weight:900;color:#0f172a;">第 1 / 20 題</span>
+              </div>
+              <div id="q-dots-bar" class="q-dots"></div>
             </div>
-            <h2 id="q-title" class="q-title">載入中...</h2>
-            <p id="q-sub" class="q-sub">請觀察左側坐標平面。</p>
 
-            <!-- Stage 3 Progress Pills -->
-            <div id="s3-tracker" class="s3-tracker hidden">
-              <div id="s3-tracker-title" class="s3-tracker-title">尋寶任務進度：</div>
-              <div class="s3-pills">
-                <div id="s3-p0" class="s3-pill">1. 點 A</div>
-                <div id="s3-p1" class="s3-pill">2. 點 B</div>
-                <div id="s3-p2" class="s3-pill">3. 點 C</div>
-                <div id="s3-p3" class="s3-pill">4. 點 D</div>
-                <div id="s3-p4" class="s3-pill">5. 交點</div>
+            <!-- Scale Reminder Badge -->
+            <div id="scale-reminder-badge" class="scale-banner scale-normal">
+              <span>📏</span>
+              <span id="scale-reminder-text">坐標軸標度：1 格 = 1 單位</span>
+            </div>
+
+            <!-- Question Prompt -->
+            <h3 id="q-prompt-text" class="q-prompt"></h3>
+            <p id="q-sub-text" class="q-sub"></p>
+
+            <!-- Level 3 Step Checklist (Only visible in Level 3) -->
+            <div id="l3-steps-box" class="l3-steps hidden">
+              <div id="l3-step-1" class="l3-step-pill"></div>
+              <div id="l3-step-2" class="l3-step-pill"></div>
+              <div id="l3-step-3" class="l3-step-pill"></div>
+            </div>
+
+            <!-- Coordinate Input Bar (Level 1 & Level 3 Step 3) -->
+            <div id="coord-input-area" class="hidden">
+              <div class="coord-input-bar">
+                <span class="coord-paren">(</span>
+                <input id="inp-x" type="text" readonly inputmode="none" class="coord-box focused" placeholder="x" onclick="focusCoordBox('x')" />
+                <span class="coord-paren">,</span>
+                <input id="inp-y" type="text" readonly inputmode="none" class="coord-box" placeholder="y" onclick="focusCoordBox('y')" />
+                <span class="coord-paren">)</span>
+              </div>
+
+              <!-- Compact Zero-Scroll Custom Touch Keypad -->
+              <div id="custom-keypad" class="keypad-wrap">
+                <div class="keypad-grid" id="keypad-digits"></div>
+                <div class="keypad-actions-row">
+                  <button type="button" class="k-clear-btn" onclick="keypadClear()" data-i18n="clearBtn">清除</button>
+                  <button type="button" class="k-submit-btn" onclick="submitCoordAnswer()" data-i18n="submitBtn">提交答案 ✓</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Level 2 / Level 3 Canvas Action Bar -->
+            <div id="canvas-action-bar" class="hidden" style="margin-top:8px;">
+              <div style="display:flex;gap:8px;">
+                <button id="btn-reset-plot" type="button" class="action-btn btn-slate" style="flex:1;" onclick="resetCurrentPlot()" data-i18n="resetPlotBtn">↺ 清除重標</button>
+                <button id="btn-submit-plot" type="button" class="action-btn btn-emerald" style="flex:2;" onclick="submitCanvasPlot()" data-i18n="submitPlotBtn">確認標點位置 ✓</button>
               </div>
             </div>
           </div>
 
-          <!-- Diagnostic Feedback Banner -->
+          <!-- Feedback & Step-by-Step Explanation Panel -->
           <div id="feedback-box" class="feedback-box hidden">
-            <div id="fb-title" class="fb-title"></div>
-            <div id="fb-msg"></div>
-          </div>
-
-          <!-- MODE A: TAP-TO-PLOT PANEL (NO CURRENT COORDINATE DISPLAY) -->
-          <div id="panel-plot" class="plot-panel hidden">
-            <div id="sight-guide-box" class="sight-guide-box">
-              🎯 請在左側坐標平面點擊或拖動<strong>空心十字準星</strong>，沿虛線對準目標刻度後按下確定。
+            <div class="fb-title">
+              <span id="fb-icon">💡</span>
+              <span id="fb-heading"></span>
             </div>
-            <button id="btn-confirm-plot" class="btn-confirm" onclick="submitPlot()">
-              ✅ 確定標點 / Confirm Point
-            </button>
+            <div id="fb-body" class="fb-body"></div>
+            <button id="btn-next-q" class="next-btn hidden" onclick="goNextQuestion()" data-i18n="nextBtn">下一題 →</button>
           </div>
+        </div>
 
-          <!-- MODE B: CUSTOM TOUCH NUMERIC KEYPAD (PURE INTEGERS - NO DECIMAL) -->
-          <div id="panel-keypad" class="keypad-panel hidden">
-            <div class="coord-display-row">
-              <span class="paren">(</span>
-              <button id="box-x" class="coord-box active-x" onclick="setActiveBox('x')">?</button>
-              <span class="paren">,</span>
-              <button id="box-y" class="coord-box" onclick="setActiveBox('y')">?</button>
-              <span class="paren">)</span>
-            </div>
+      </div>
+    </section>
 
-            <div class="keypad-grid">
-              <button class="k-btn" onclick="pressKey('1')">1</button>
-              <button class="k-btn" onclick="pressKey('2')">2</button>
-              <button class="k-btn" onclick="pressKey('3')">3</button>
-              <button class="k-btn k-minus" onclick="pressKey('-')">−</button>
+    <!-- ==================== SCREEN 3: SUMMARY & PNG CERTIFICATE ==================== -->
+    <section id="screen-summary" class="summary-card hidden">
+      <div style="text-align:center;">
+        <div id="sum-stars" style="font-size:38px;letter-spacing:6px;margin-bottom:4px;">⭐⭐⭐</div>
+        <h2 id="sum-title" style="margin:0 0 4px 0;font-size:26px;font-weight:900;">挑戰完成！</h2>
+        <p id="sum-sub" style="margin:0;font-size:13px;color:#64748b;font-weight:700;"></p>
+      </div>
 
-              <button class="k-btn" onclick="pressKey('4')">4</button>
-              <button class="k-btn" onclick="pressKey('5')">5</button>
-              <button class="k-btn" onclick="pressKey('6')">6</button>
-              <button class="k-btn k-back" onclick="pressBack()">⌫ <span id="ui-btn-clr">清除</span></button>
-
-              <button class="k-btn" onclick="pressKey('7')">7</button>
-              <button class="k-btn" onclick="pressKey('8')">8</button>
-              <button class="k-btn" onclick="pressKey('9')">9</button>
-              <button class="k-btn" onclick="pressKey('0')">0</button>
-
-              <button id="btn-submit-key" class="k-btn k-submit" onclick="submitKeypad()">✓ 提交答案</button>
-            </div>
-          </div>
-
-          <!-- NEXT QUESTION BUTTON -->
-          <button id="btn-next" class="btn-next hidden" onclick="nextQuestion()">
-            下一題 / Next Question ➔
-          </button>
+      <div class="cert-stats">
+        <div class="stat-tile">
+          <div class="stat-lbl" data-i18n="sumScoreLbl">總得分</div>
+          <div id="sum-score" class="stat-val" style="color:#0284c7;">200 / 200</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-lbl" data-i18n="sumTimeLbl">完成時間</div>
+          <div id="sum-time" class="stat-val">01:25</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-lbl" data-i18n="sumCodeLbl">成績驗證碼</div>
+          <div id="sum-code" class="stat-val" style="color:#059669;font-family:monospace;">#8A-0000</div>
         </div>
       </div>
+
+      <div class="sum-actions">
+        <button class="action-btn btn-emerald" onclick="downloadCertificatePNG()" data-i18n="dlPngBtn">📥 下載成績圖卡 (PNG)</button>
+        <button class="action-btn btn-sky" onclick="restartSameMode()" data-i18n="retryBtn">🔄 再挑戰一次（全新題組）</button>
+        <button id="btn-toggle-mistakes" class="action-btn btn-amber" onclick="toggleMistakeList()" data-i18n="mistakeBtn">📋 查看錯題重溫清單</button>
+        <button class="action-btn btn-slate" onclick="confirmGoHome()" data-i18n="homeBtn">🏠 返回首頁</button>
+      </div>
+
+      <div id="mistake-list" class="mistake-list hidden"></div>
     </section>
-
-    <!-- SCREEN 3: FINAL CERTIFICATE & MISTAKE LOG (MAX 200 POINTS, NO STUDENT INFO) -->
-    <section id="screen-result" class="result-card hidden">
-      <div style="text-align:center;">
-        <h2 id="ui-res-title" class="start-title" style="margin-bottom:8px;">學習成績結算報告</h2>
-        <p id="ui-res-sub" style="font-size:14px;color:#475569;margin-bottom:8px;">
-          可點擊下方「下載成績圖卡 (PNG)」保存紀錄，或按「再挑戰一次」練習全新題目。
-        </p>
-      </div>
-
-      <div class="cert-wrap">
-        <canvas id="certificate-canvas" width="900" height="500"></canvas>
-      </div>
-
-      <div class="result-actions">
-        <button class="btn-primary" style="flex:0 1 auto;" onclick="downloadCert()">
-          📥 <span id="ui-btn-dl">下載成績圖卡 (PNG)</span>
-        </button>
-        <button class="btn-secondary" onclick="restartGame()">
-          🔄 <span id="ui-btn-re">再挑戰一次（全新題目）</span>
-        </button>
-        <button class="btn-secondary" onclick="goHomeDirect()">
-          🏠 <span id="ui-btn-res-home">返回首頁</span>
-        </button>
-      </div>
-
-      <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
-        <button class="review-toggle" onclick="toggleReview()">
-          <span id="ui-rev-title">📋 本局作答紀錄與錯題重溫 (20 題詳情)</span>
-          <span id="rev-arrow">▼</span>
-        </button>
-        <div id="review-list" class="review-list"></div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- QUICK REFERENCE MODAL -->
-  <div id="hint-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span id="ui-mod-title">💡 溫習小錦囊</span>
-        <button class="btn-pill btn-mute" onclick="toggleHintModal(false)">✕</button>
+  <!-- HINT CARD MODAL (溫習小錦囊) -->
+  <div id="modal-hint" class="modal-backdrop hidden" onclick="if(event.target===this) closeHintModal()">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;font-weight:900;color:#0284c7;" data-i18n="tipsModalTitle">💡 直角坐標系溫習小錦囊</h3>
+        <button onclick="closeHintModal()" style="border:none;background:#f1f5f9;border-radius:8px;padding:4px 10px;font-weight:900;cursor:pointer;">✕</button>
       </div>
-      <div id="ui-mod-body"></div>
-      <button class="btn-primary" style="width:100%;margin-top:10px;padding:12px;" onclick="toggleHintModal(false)">
-        <span id="ui-mod-close">明白了！</span>
-      </button>
+      <div id="hint-modal-body" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.5;color:#1e293b;"></div>
+      <button onclick="closeHintModal()" class="next-btn" style="margin-top:14px;" data-i18n="gotItBtn">明白了，繼續作答</button>
     </div>
   </div>
 
-  <!-- RETURN TO HOME CONFIRMATION MODAL -->
-  <div id="home-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span id="ui-home-mod-title">🏠 返回首頁確認</span>
-        <button class="btn-pill btn-mute" onclick="toggleHomeModal(false)">✕</button>
-      </div>
-      <p id="ui-home-mod-msg" style="font-size:14px;color:#334155;line-height:1.5;">
-        確定要返回首頁嗎？目前作答進度將會清除。
-      </p>
-      <div class="modal-btns">
-        <button class="btn-secondary" style="width:100%;" onclick="toggleHomeModal(false)">
-          <span id="ui-home-mod-cancel">取消（繼續作答）</span>
-        </button>
-        <button class="btn-primary" style="width:100%;background:var(--rose);" onclick="confirmGoHome()">
-          <span id="ui-home-mod-ok">確定返回</span>
-        </button>
+  <!-- RETURN HOME CONFIRMATION MODAL (防誤觸確認) -->
+  <div id="modal-confirm-home" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px 0;font-size:18px;font-weight:900;color:#e11d48;" data-i18n="confirmHomeTitle">⚠️ 確定要返回首頁嗎？</h3>
+      <p style="margin:0 0 16px 0;font-size:13.5px;color:#475569;line-height:1.5;" data-i18n="confirmHomeDesc">現在返回首頁將會清空本局作答進度與得分。</p>
+      <div style="display:flex;gap:10px;">
+        <button onclick="closeConfirmHome()" class="action-btn btn-slate" style="flex:1;" data-i18n="cancelBtn">繼續作答</button>
+        <button onclick="confirmGoHome()" class="action-btn btn-emerald" style="flex:1;background:#e11d48;" data-i18n="confirmExitBtn">確定返回首頁</button>
       </div>
     </div>
   </div>
 
-<script>
-/**
- * ============================================================================
- * INTRODUCTION TO RECTANGULAR COORDINATE SYSTEM (直角坐標系簡介)
- * 20 Questions | 10 Points Each | Max Score: 200 Points | Pure Integer Coordinates
- * Stage 1 (Q1-Q8): Write Coordinates ONLY (80 pts)
- * Stage 2 (Q9-Q16): Plot Points ONLY (80 pts)
- * Stage 3 (Q17-Q20): Pirate Treasure Line Segment Intersections (40 pts)
- * ============================================================================
- */
-
-const TOTAL_QUESTIONS = 20;
-
-const state = {
-  lang: 'zh',
-  muted: false,
-  teacherMode: false,
-  startTime: null,
-  endTime: null,
-  questions: [],
-  currentIndex: 0,
-  attempt: 1,
-  finished: false,
-  score: 0,
-  stageScores: [0, 0, 0], // Max: [80, 80, 40] -> Total 200
-  logs: [],
-  snapped: { x: 0, y: 0 },
-  dragging: false,
-  helperArrows: null,
-  activeBox: 'x',
-  valX: '',
-  valY: '',
-  s3Step: 0,
-  s3Points: []
-};
-
-const TEXT = {
-  zh: {
-    appTitle: '直角坐標系簡介',
-    homeLbl: '返回首頁',
-    teacherLbl: '教師示範',
-    hintLbl: '溫習小錦囊',
-    langLbl: 'English',
-    startTitle: '直角坐標系簡介',
-    s1Tag: '第 1 關（8 題 • 80 分）',
-    s1Name: '寫點：讀出坐標',
-    s1Sub: '覆蓋四個象限、x 軸與負 y 軸上的點，以及不同坐標軸標度',
-    s2Tag: '第 2 關（8 題 • 80 分）',
-    s2Name: '標點：點擊定位',
-    s2Sub: '根據指定整數坐標在四象限、坐標軸及不同標度網格標點',
-    s3Tag: '第 3 關（4 題 • 40 分）',
-    s3Name: '海盜尋寶連線',
-    s3Sub: '依序標出端點連線並找出兩線段的整數交點坐標',
-    btnStart: '開始挑戰 / Start Challenge',
-    scoreLbl: '目前得分',
-    legX: 'x 軸 (水平左右)',
-    legY: 'y 軸 (垂直上下)',
-    canvasTip: '沿準星虛線對齊坐標軸刻度',
-    hintTap: '👆 點擊或拖動網格移動空心十字準星',
-    hintRead: '👀 觀察坐標平面上的標記點，在右側輸入 (x, y)',
-    sightGuide: '🎯 請在左側坐標平面點擊或拖動<strong>空心十字準星</strong>，沿虛線對準目標刻度後按下確定。',
-    btnConfirm: '✅ 確定標點',
-    btnClr: '清除',
-    btnSubmit: '✓ 提交答案',
-    btnNext: '下一題 ➔',
-    btnFinish: '查看成績結算 🏆',
-    att1: '第 1 次嘗試 (10 分)',
-    att2: '第 2 次機會 (5 分)',
-    attDone: '已完成本題',
-    stages: ['第 1 關：寫點（讀出坐標）', '第 2 關：標點（點擊定位）', '第 3 關：海盜尋寶連線'],
-    resTitle: '學習成績結算報告',
-    resSub: '可點擊下方「下載成績圖卡 (PNG)」保存紀錄，或按「再挑戰一次」練習全新題目。',
-    btnDl: '下載成績圖卡 (PNG)',
-    btnRe: '再挑戰一次（全新題目）',
-    btnResHome: '返回首頁',
-    revTitle: '📋 本局作答紀錄與錯題重溫 (20 題詳情)',
-    modTitle: '💡 溫習小錦囊',
-    modClose: '明白了！',
-    homeModTitle: '🏠 返回首頁確認',
-    homeModMsg: '確定要返回首頁嗎？目前作答進度將會清除。',
-    homeModCancel: '取消（繼續作答）',
-    homeModOk: '確定返回',
-    modBody: `
-      <div class="hint-rule" style="background:#f0f9ff;border:1px solid #bae6fd;">
-        <strong>1. 序偶順序 Ordered Pair (x, y)</strong><br>
-        先寫 <b>x 坐標</b>（向右為正、向左為負），後寫 <b>y 坐標</b>（向上為正、向下為負）。口訣：「先橫後直」。
-      </div>
-      <div class="hint-rule" style="background:#f8fafc;border:1px solid #cbd5e1;">
-        <strong>2. 原點 Origin</strong><br>
-        x 軸與 y 軸的交點稱為原點 O，坐標為 <b>(0, 0)</b>。
-      </div>
-      <div class="hint-rule" style="background:#fff1f2;border:1px solid #fecdd3;">
-        <strong>3. 坐標軸上的點 Points on Axes</strong><br>
-        • 在 <b>x 軸</b>上的點，y 坐標必為 0，形式為 <b>(a, 0)</b>。<br>
-        • 在 <b>y 軸</b>上的點（包括負 y 軸），x 坐標必為 0，形式為 <b>(0, b)</b>。
-      </div>
-      <div class="hint-rule" style="background:#fffbeb;border:1px solid #fde68a;">
-        <strong>4. 留意坐標軸標度 Axis Scale</strong><br>
-        讀圖或標點前先看清每 1 格代表 <b>1、2 還是 5 個單位</b>，切勿只數格數！
-      </div>
-    `
-  },
-  en: {
-    appTitle: 'Introduction to Rectangular Coordinate System',
-    homeLbl: 'Home',
-    teacherLbl: 'Teacher Demo',
-    hintLbl: 'Hint Card',
-    langLbl: '繁體中文',
-    startTitle: 'Introduction to Rectangular Coordinate System',
-    s1Tag: 'Level 1 (8 Qs • 80 pts)',
-    s1Name: 'Write Coordinates',
-    s1Sub: 'Read integer coordinates across all 4 quadrants, axes, and different scales',
-    s2Tag: 'Level 2 (8 Qs • 80 pts)',
-    s2Name: 'Plot Points',
-    s2Sub: 'Plot given integer points across all 4 quadrants, axes, and scales',
-    s3Tag: 'Level 3 (4 Qs • 40 pts)',
-    s3Name: 'Pirate Treasure Hunt',
-    s3Sub: 'Plot endpoints to draw segments & find integer intersection',
-    btnStart: 'Start Challenge',
-    scoreLbl: 'Score',
-    legX: 'x-axis (Horizontal)',
-    legY: 'y-axis (Vertical)',
-    canvasTip: 'Follow dashed sight lines to align with axis ticks',
-    hintTap: '👆 Tap or drag on grid to move the hollow crosshair sight',
-    hintRead: '👀 Read the marked point on the plane and enter (x, y)',
-    sightGuide: '🎯 Tap or drag the <strong>hollow crosshair sight</strong> on the grid, align dashed lines with the axis ticks, then press Confirm.',
-    btnConfirm: '✅ Confirm Point',
-    btnClr: 'Clear',
-    btnSubmit: '✓ Submit Answer',
-    btnNext: 'Next Question ➔',
-    btnFinish: 'View Score Report 🏆',
-    att1: '1st Attempt (10 pts)',
-    att2: '2nd Attempt (5 pts)',
-    attDone: 'Completed',
-    stages: ['Level 1: Write Coordinates', 'Level 2: Plot Points', 'Level 3: Pirate Treasure Hunt'],
-    resTitle: 'Performance Score Report',
-    resSub: 'Download your PNG score card below or click Play Again for a fresh set of questions.',
-    btnDl: 'Download Score Card (PNG)',
-    btnRe: 'Play Again (New Questions)',
-    btnResHome: 'Return to Home',
-    revTitle: '📋 Answer & Mistake Review Log (All 20 Questions)',
-    modTitle: '💡 Quick Reference Card',
-    modClose: 'Got it!',
-    homeModTitle: '🏠 Return to Home?',
-    homeModMsg: 'Return to Home? Your current progress will be lost.',
-    homeModCancel: 'Cancel (Stay)',
-    homeModOk: 'Confirm Return',
-    modBody: `
-      <div class="hint-rule" style="background:#f0f9ff;border:1px solid #bae6fd;">
-        <strong>1. Ordered Pair (x, y)</strong><br>
-        Write the <b>x-coordinate</b> (right +, left −) first, then the <b>y-coordinate</b> (up +, down −).
-      </div>
-      <div class="hint-rule" style="background:#f8fafc;border:1px solid #cbd5e1;">
-        <strong>2. Origin</strong><br>
-        The intersection of the x-axis and y-axis is the origin O, with coordinates <b>(0, 0)</b>.
-      </div>
-      <div class="hint-rule" style="background:#fff1f2;border:1px solid #fecdd3;">
-        <strong>3. Points on the Axes</strong><br>
-        • Any point on the <b>x-axis</b> has form <b>(a, 0)</b>.<br>
-        • Any point on the <b>y-axis</b> (including negative y-axis) has form <b>(0, b)</b>.
-      </div>
-      <div class="hint-rule" style="background:#fffbeb;border:1px solid #fde68a;">
-        <strong>4. Check the Axis Scale</strong><br>
-        Always check whether 1 grid division represents <b>1, 2, or 5 units</b> before reading or plotting!
-      </div>
-    `
-  }
-};
-
-// --- SYNTHESIZED SOUND EFFECTS ---
-let audioCtx = null;
-function playBeep(type) {
-  if (state.muted) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    const t = audioCtx.currentTime;
-    if (type === 'tap') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(540, t);
-      gain.gain.setValueAtTime(0.05, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
-      osc.start(t); osc.stop(t + 0.04);
-    } else if (type === 'ok') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, t);
-      osc.frequency.setValueAtTime(659.25, t + 0.09);
-      osc.frequency.setValueAtTime(783.99, t + 0.18);
-      gain.gain.setValueAtTime(0.14, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-      osc.start(t); osc.stop(t + 0.4);
-    } else {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(210, t);
-      osc.frequency.linearRampToValueAtTime(155, t + 0.24);
-      gain.gain.setValueAtTime(0.09, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
-      osc.start(t); osc.stop(t + 0.26);
-    }
-  } catch (e) {}
-}
-
-// --- 20-QUESTION PURE INTEGER BANK GENERATOR ---
-function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function distinctPair(minX, maxX, minY, maxY, avoidList = []) {
-  for (let tries = 0; tries < 40; tries++) {
-    const x = randInt(minX, maxX);
-    const y = randInt(minY, maxY);
-    if (!avoidList.some(p => p.x === x && p.y === y)) {
-      return { x, y };
-    }
-  }
-  return { x: minX, y: minY };
-}
-
-function generateQuestions() {
-  const qs = [];
-  const usedRead = [];
-  const usedPlot = [];
-
-  // ========================================================================
-  // STAGE 1 (Questions 1–8, 80 pts): WRITE COORDINATES ONLY (寫點)
-  // ========================================================================
-  // Q1: Quadrant I (+, +)
-  let p = distinctPair(1, 4, 1, 4, usedRead); usedRead.push(p);
-  qs.push({
-    id: 1, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'A',
-    tagZh: '第 1 關 • 寫點：第一象限 (+, +)', tagEn: 'Level 1 • Write: Quadrant I (+, +)',
-    titleZh: '寫出直角坐標平面上點 A 的坐標。',
-    titleEn: 'Write down the coordinates of point A on the coordinate plane.',
-    subZh: '由原點 O(0, 0) 出發，先向右讀出 x 坐標，再向上讀出 y 坐標。',
-    subEn: 'From Origin O(0, 0), read horizontal x first, then vertical y.'
-  });
-
-  // Q2: Quadrant II (-, +)
-  p = distinctPair(-4, -1, 1, 4, usedRead); usedRead.push(p);
-  qs.push({
-    id: 2, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'B',
-    tagZh: '第 1 關 • 寫點：第二象限 (−, +)', tagEn: 'Level 1 • Write: Quadrant II (−, +)',
-    titleZh: '寫出直角坐標平面上點 B 的坐標。',
-    titleEn: 'Write down the coordinates of point B on the coordinate plane.',
-    subZh: 'x 為負數（原點左方），y 為正數（原點上方）。',
-    subEn: 'x is negative (left of O), y is positive (above O).'
-  });
-
-  // Q3: Quadrant III (-, -)
-  p = distinctPair(-4, -1, -4, -1, usedRead); usedRead.push(p);
-  qs.push({
-    id: 3, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'C',
-    tagZh: '第 1 關 • 寫點：第三象限 (−, −)', tagEn: 'Level 1 • Write: Quadrant III (−, −)',
-    titleZh: '點 C 位於負 x 與負 y 區域，寫出點 C 的坐標。',
-    titleEn: 'Point C is in the negative x and negative y region. Write its coordinates.',
-    subZh: '注意負號 (−)！由原點向左及向下移動，輸入時別忘記按「−」。',
-    subEn: 'Watch the minus signs (−)! Move left and down from O; press "−".'
-  });
-
-  // Q4: Quadrant IV (+, -)
-  p = distinctPair(1, 4, -4, -1, usedRead); usedRead.push(p);
-  qs.push({
-    id: 4, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'D',
-    tagZh: '第 1 關 • 寫點：第四象限 (+, −)', tagEn: 'Level 1 • Write: Quadrant IV (+, −)',
-    titleZh: '寫出直角坐標平面上點 D 的坐標。',
-    titleEn: 'Write down the coordinates of point D on the coordinate plane.',
-    subZh: 'x 為正數（向右），y 為負數（向下進入負 y 區域）。',
-    subEn: 'x is positive (right), y is negative (down into negative y region).'
-  });
-
-  // Q5: Point on x-axis (a, 0)
-  const x5 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  qs.push({
-    id: 5, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: { x: x5, y: 0 }, ptName: 'E',
-    tagZh: '第 1 關 • 寫點：x 軸上的點', tagEn: 'Level 1 • Write: Point on x-axis',
-    titleZh: '點 E 落在水平 x 軸上，寫出點 E 的坐標。',
-    titleEn: 'Point E lies on the horizontal x-axis. Write down its coordinates.',
-    subZh: '在 x 軸上的點，上下沒有移動，y 坐標是多少？',
-    subEn: 'For a point on the x-axis, what is its y-coordinate?'
-  });
-
-  // Q6: Point on Negative y-axis (0, -b)
-  const y6 = randInt(-4, -1);
-  qs.push({
-    id: 6, stage: 0, mode: 'read', min: -5, max: 5, scale: 1,
-    target: { x: 0, y: y6 }, ptName: 'F',
-    tagZh: '第 1 關 • 寫點：負 y 軸上的點', tagEn: 'Level 1 • Write: Negative y-axis',
-    titleZh: '點 F 位於負 y 軸上，寫出點 F 的坐標。',
-    titleEn: 'Point F lies on the negative y-axis. Write down its coordinates.',
-    subZh: '在 y 軸上的點，左右沒有移動，x 坐標為 0，形式為 (0, b)。',
-    subEn: 'For a point on the y-axis, x is 0, so it has form (0, b).'
-  });
-
-  // Q7: Axis Scale (1 grid = 2 units)
-  const gx7 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  const gy7 = randInt(-4, -1);
-  qs.push({
-    id: 7, stage: 0, mode: 'read', min: -5, max: 5, scale: 2,
-    showScaleWarning: true,
-    target: { x: gx7 * 2, y: gy7 * 2 }, ptName: 'G',
-    tagZh: '第 1 關 • 寫點：每格 2 單位', tagEn: 'Level 1 • Write: Scale 2',
-    titleZh: '⚠️ 留意坐標軸刻度！寫出點 G 的坐標。',
-    titleEn: '⚠️ Check the axis scale! Write down the coordinates of point G.',
-    subZh: '每 1 格代表 2 個單位（−10 至 10），請直接讀取坐標軸上的數字！',
-    subEn: 'Each grid square represents 2 units (−10 to 10)! Read the axis numbers.'
-  });
-
-  // Q8: Axis Scale (1 grid = 5 units)
-  const gx8 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  const gy8 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  qs.push({
-    id: 8, stage: 0, mode: 'read', min: -5, max: 5, scale: 5,
-    showScaleWarning: true,
-    target: { x: gx8 * 5, y: gy8 * 5 }, ptName: 'H',
-    tagZh: '第 1 關 • 寫點：每格 5 單位', tagEn: 'Level 1 • Write: Scale 5',
-    titleZh: '⚠️ 留意坐標軸刻度！寫出點 H 的坐標。',
-    titleEn: '⚠️ Check the axis scale! Write down the coordinates of point H.',
-    subZh: '每 1 格代表 5 個單位（−25 至 25），切勿只數格數！',
-    subEn: 'Each grid square represents 5 units (−25 to 25)!'
-  });
-
-  // ========================================================================
-  // STAGE 2 (Questions 9–16, 80 pts): PLOT POINTS ONLY (標點)
-  // ========================================================================
-  // Q9: Quadrant I (+, +)
-  p = distinctPair(1, 4, 1, 4, usedPlot); usedPlot.push(p);
-  qs.push({
-    id: 9, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'P',
-    tagZh: '第 2 關 • 標點：第一象限 (+, +)', tagEn: 'Level 2 • Plot: Quadrant I (+, +)',
-    titleZh: `在坐標平面上標出點 P(${p.x}, ${p.y}) 的位置。`,
-    titleEn: `Plot the point P(${p.x}, ${p.y}) on the rectangular coordinate plane.`,
-    subZh: '移動空心十字準星，沿虛線對準 x 與 y 刻度後按確定。',
-    subEn: 'Move the hollow crosshair sight, align dashed lines with ticks, and confirm.'
-  });
-
-  // Q10: Quadrant II (-, +)
-  p = distinctPair(-4, -1, 1, 4, usedPlot); usedPlot.push(p);
-  qs.push({
-    id: 10, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'Q',
-    tagZh: '第 2 關 • 標點：第二象限 (−, +)', tagEn: 'Level 2 • Plot: Quadrant II (−, +)',
-    titleZh: `在坐標平面上標出點 Q(${p.x}, ${p.y}) 的位置。`,
-    titleEn: `Plot the point Q(${p.x}, ${p.y}) on the rectangular coordinate plane.`,
-    subZh: 'x 為負數（向左移動），y 為正數（向上移動）。',
-    subEn: 'x is negative (move left), y is positive (move up).'
-  });
-
-  // Q11: Quadrant III (-, -)
-  p = distinctPair(-4, -1, -4, -1, usedPlot); usedPlot.push(p);
-  qs.push({
-    id: 11, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'R',
-    tagZh: '第 2 關 • 標點：第三象限 (−, −)', tagEn: 'Level 2 • Plot: Quadrant III (−, −)',
-    titleZh: `在坐標平面上標出點 R(${p.x}, ${p.y}) 的位置。`,
-    titleEn: `Plot the point R(${p.x}, ${p.y}) on the rectangular coordinate plane.`,
-    subZh: 'x 與 y 均為負數，由原點向左及向下移動至負 y 區域。',
-    subEn: 'Both x and y are negative; move left and down into negative y region.'
-  });
-
-  // Q12: Quadrant IV (+, -)
-  p = distinctPair(1, 4, -4, -1, usedPlot); usedPlot.push(p);
-  qs.push({
-    id: 12, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: p, ptName: 'S',
-    tagZh: '第 2 關 • 標點：第四象限 (+, −)', tagEn: 'Level 2 • Plot: Quadrant IV (+, −)',
-    titleZh: `在坐標平面上標出點 S(${p.x}, ${p.y}) 的位置。`,
-    titleEn: `Plot the point S(${p.x}, ${p.y}) on the rectangular coordinate plane.`,
-    subZh: 'x 為正數（向右移動），y 為負數（向下移動）。',
-    subEn: 'x is positive (move right), y is negative (move down).'
-  });
-
-  // Q13: Point on x-axis (a, 0)
-  const x13 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  qs.push({
-    id: 13, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: { x: x13, y: 0 }, ptName: 'T',
-    tagZh: '第 2 關 • 標點：x 軸上的點', tagEn: 'Level 2 • Plot: Point on x-axis',
-    titleZh: `在坐標平面上標出點 T(${x13}, 0) 的位置。`,
-    titleEn: `Plot the point T(${x13}, 0) on the rectangular coordinate plane.`,
-    subZh: 'y 坐標為 0，點 T 必須準確落在水平 x 軸上。',
-    subEn: 'Since y = 0, point T lies directly on the horizontal x-axis.'
-  });
-
-  // Q14: Point on Negative y-axis (0, -b)
-  const y14 = randInt(-4, -1);
-  qs.push({
-    id: 14, stage: 1, mode: 'plot', min: -5, max: 5, scale: 1,
-    target: { x: 0, y: y14 }, ptName: 'U',
-    tagZh: '第 2 關 • 標點：負 y 軸上的點', tagEn: 'Level 2 • Plot: Negative y-axis',
-    titleZh: `在坐標平面上標出點 U(0, ${y14}) 的位置。`,
-    titleEn: `Plot the point U(0, ${y14}) on the rectangular coordinate plane.`,
-    subZh: 'x 坐標為 0，點 U 位於原點正下方的負 y 軸上。',
-    subEn: 'Since x = 0, point U lies on the negative y-axis directly below O.'
-  });
-
-  // Q15: Axis Scale (1 grid = 2 units)
-  const gx15 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  const gy15 = randInt(-4, -1);
-  const tx15 = gx15 * 2, ty15 = gy15 * 2;
-  qs.push({
-    id: 15, stage: 1, mode: 'plot', min: -5, max: 5, scale: 2,
-    showScaleWarning: true,
-    target: { x: tx15, y: ty15 }, ptName: 'V',
-    tagZh: '第 2 關 • 標點：每格 2 單位', tagEn: 'Level 2 • Plot: Scale 2',
-    titleZh: `⚠️ 留意每格代表 2 單位！標出點 V(${tx15}, ${ty15})。`,
-    titleEn: `⚠️ 1 grid = 2 units! Plot point V(${tx15}, ${ty15}).`,
-    subZh: '觀察坐標軸上的 2 倍數刻度（−10 至 10），沿虛線對準目標數值。',
-    subEn: 'Read the multiples of 2 on the axes (−10 to 10) and align dashed lines.'
-  });
-
-  // Q16: Axis Scale (1 grid = 5 units)
-  const gx16 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  const gy16 = Math.random() < 0.5 ? randInt(-4, -1) : randInt(1, 4);
-  const tx16 = gx16 * 5, ty16 = gy16 * 5;
-  qs.push({
-    id: 16, stage: 1, mode: 'plot', min: -5, max: 5, scale: 5,
-    showScaleWarning: true,
-    target: { x: tx16, y: ty16 }, ptName: 'W',
-    tagZh: '第 2 關 • 標點：每格 5 單位', tagEn: 'Level 2 • Plot: Scale 5',
-    titleZh: `⚠️ 留意每格代表 5 單位！標出點 W(${tx16}, ${ty16})。`,
-    titleEn: `⚠️ 1 grid = 5 units! Plot point W(${tx16}, ${ty16}).`,
-    subZh: '觀察坐標軸上的 5 倍數刻度（−25 至 25），沿虛線對準目標數值。',
-    subEn: 'Read the multiples of 5 on the axes (−25 to 25) and align dashed lines.'
-  });
-
-  // ========================================================================
-  // STAGE 3 (Questions 17–20, 40 pts): PIRATE TREASURE LINE INTERSECTION (4 Qs)
-  // ========================================================================
-  // Q17: Diagonal cross in Quadrant I/II
-  let ix = randInt(-2, 2), iy = randInt(0, 2);
-  qs.push({
-    id: 17, stage: 2, mode: 'stage3', min: -5, max: 5, scale: 1,
-    points: [
-      { label: 'A', x: ix - 2, y: iy - 2 },
-      { label: 'B', x: ix + 2, y: iy + 2 },
-      { label: 'C', x: ix - 2, y: iy + 2 },
-      { label: 'D', x: ix + 2, y: iy - 2 }
-    ],
-    target: { x: ix, y: iy },
-    tagZh: '第 3 關 • 海盜尋寶連線 (1 / 4)', tagEn: 'Level 3 • Treasure Hunt (1 / 4)',
-    titleZh: '依序標出 A、B、C、D 四點連接藏寶線段！',
-    titleEn: 'Plot A, B, C, and D in sequence to draw the treasure lines!',
-    subZh: '完成連線後，找出線段 AB 與 CD 的交點坐標。',
-    subEn: 'After plotting all 4 points, find the intersection coordinates of AB and CD.'
-  });
-
-  // Q18: Horizontal & Slanted line intersection in Negative Y region
-  ix = randInt(-2, 2); iy = randInt(-3, -1);
-  qs.push({
-    id: 18, stage: 2, mode: 'stage3', min: -5, max: 5, scale: 1,
-    points: [
-      { label: 'A', x: ix - 2, y: iy },
-      { label: 'B', x: ix + 2, y: iy },
-      { label: 'C', x: ix - 1, y: iy - 2 },
-      { label: 'D', x: ix + 1, y: iy + 2 }
-    ],
-    target: { x: ix, y: iy },
-    tagZh: '第 3 關 • 海盜尋寶連線 (2 / 4)', tagEn: 'Level 3 • Treasure Hunt (2 / 4)',
-    titleZh: '依序標出 A、B、C、D 四點找出藏寶交點！',
-    titleEn: 'Plot A, B, C, and D to locate the treasure intersection!',
-    subZh: '留意負 y 軸區域！先逐一標點連線，再輸入交點坐標。',
-    subEn: 'Watch the negative y region! Plot the 4 points, then enter the intersection.'
-  });
-
-  // Q19: Vertical & Diagonal line intersection
-  ix = randInt(-3, -1); iy = randInt(-2, 2);
-  qs.push({
-    id: 19, stage: 2, mode: 'stage3', min: -5, max: 5, scale: 1,
-    points: [
-      { label: 'A', x: ix, y: iy - 2 },
-      { label: 'B', x: ix, y: iy + 2 },
-      { label: 'C', x: ix - 2, y: iy + 2 },
-      { label: 'D', x: ix + 2, y: iy - 2 }
-    ],
-    target: { x: ix, y: iy },
-    tagZh: '第 3 關 • 海盜尋寶連線 (3 / 4)', tagEn: 'Level 3 • Treasure Hunt (3 / 4)',
-    titleZh: '依序標出 A、B、C、D 四點找出藏寶交點！',
-    titleEn: 'Plot A, B, C, and D to locate the treasure intersection!',
-    subZh: '先標出垂直線段 AB，再標出斜線 CD 並寫出交點。',
-    subEn: 'Plot vertical segment AB first, then slanted segment CD to find the crossing.'
-  });
-
-  // Q20: Asymmetric slopes intersecting at clean integer point in Quadrant III/IV
-  ix = randInt(-1, 2); iy = randInt(-2, -1);
-  qs.push({
-    id: 20, stage: 2, mode: 'stage3', min: -5, max: 5, scale: 1,
-    points: [
-      { label: 'A', x: ix - 3, y: iy - 1 },
-      { label: 'B', x: ix + 3, y: iy + 1 },
-      { label: 'C', x: ix - 1, y: iy + 3 },
-      { label: 'D', x: ix + 1, y: iy - 3 }
-    ],
-    target: { x: ix, y: iy },
-    tagZh: '第 3 關 • 終極尋寶連線 (4 / 4)', tagEn: 'Level 3 • Final Treasure (4 / 4)',
-    titleZh: '終極尋寶：標出 A、B、C、D 找出最終寶藏位置！',
-    titleEn: 'Final Treasure: Plot A, B, C, and D to unlock the final chest!',
-    subZh: '仔細對齊四個端點，再輸入兩線相交的整數坐標 (x, y)。',
-    subEn: 'Align all four endpoints carefully, then enter the integer intersection (x, y).'
-  });
-
-  return qs;
-}
-
-// --- LANGUAGE & UI CONTROLS ---
-function toggleLanguage() {
-  state.lang = state.lang === 'zh' ? 'en' : 'zh';
-  applyLanguage();
-  if (!document.getElementById('screen-game').classList.contains('hidden')) renderQuestion();
-  if (!document.getElementById('screen-result').classList.contains('hidden')) {
-    renderCertificate();
-    renderReviewList();
-  }
-}
-
-function applyLanguage() {
-  const t = TEXT[state.lang];
-  document.getElementById('ui-app-title').textContent = t.appTitle;
-  document.getElementById('ui-home-lbl').textContent = t.homeLbl;
-  document.getElementById('ui-teacher-lbl').textContent = t.teacherLbl;
-  document.getElementById('ui-hint-lbl').textContent = t.hintLbl;
-  document.getElementById('ui-lang-lbl').textContent = t.langLbl;
-
-  document.getElementById('ui-start-title').textContent = t.startTitle;
-  document.getElementById('ui-s1-tag').textContent = t.s1Tag;
-  document.getElementById('ui-s1-name').textContent = t.s1Name;
-  document.getElementById('ui-s1-sub').textContent = t.s1Sub;
-  document.getElementById('ui-s2-tag').textContent = t.s2Tag;
-  document.getElementById('ui-s2-name').textContent = t.s2Name;
-  document.getElementById('ui-s2-sub').textContent = t.s2Sub;
-  document.getElementById('ui-s3-tag').textContent = t.s3Tag;
-  document.getElementById('ui-s3-name').textContent = t.s3Name;
-  document.getElementById('ui-s3-sub').textContent = t.s3Sub;
-  document.getElementById('ui-btn-start').textContent = t.btnStart;
-
-  document.getElementById('ui-score-lbl').textContent = t.scoreLbl;
-  document.getElementById('ui-leg-x').textContent = t.legX;
-  document.getElementById('ui-leg-y').textContent = t.legY;
-  document.getElementById('ui-canvas-tip').textContent = t.canvasTip;
-  document.getElementById('sight-guide-box').innerHTML = t.sightGuide;
-  document.getElementById('btn-confirm-plot').textContent = t.btnConfirm;
-  document.getElementById('ui-btn-clr').textContent = t.btnClr;
-  document.getElementById('btn-submit-key').textContent = t.btnSubmit;
-
-  document.getElementById('ui-res-title').textContent = t.resTitle;
-  document.getElementById('ui-res-sub').textContent = t.resSub;
-  document.getElementById('ui-btn-dl').textContent = t.btnDl;
-  document.getElementById('ui-btn-re').textContent = t.btnRe;
-  document.getElementById('ui-btn-res-home').textContent = t.btnResHome;
-  document.getElementById('ui-rev-title').textContent = t.revTitle;
-
-  document.getElementById('ui-mod-title').textContent = t.modTitle;
-  document.getElementById('ui-mod-body').innerHTML = t.modBody;
-  document.getElementById('ui-mod-close').textContent = t.modClose;
-
-  document.getElementById('ui-home-mod-title').textContent = t.homeModTitle;
-  document.getElementById('ui-home-mod-msg').textContent = t.homeModMsg;
-  document.getElementById('ui-home-mod-cancel').textContent = t.homeModCancel;
-  document.getElementById('ui-home-mod-ok').textContent = t.homeModOk;
-
-  if (state.teacherMode) renderTeacherBar();
-}
-
-function toggleMute() {
-  state.muted = !state.muted;
-  document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
-}
-
-function toggleHintModal(show) {
-  document.getElementById('hint-modal').classList.toggle('hidden', !show);
-}
-
-// --- HOME NAVIGATION WITH ANTI-ACCIDENTAL TAP GUARD ---
-function requestGoHome() {
-  const onGame = !document.getElementById('screen-game').classList.contains('hidden');
-  if (onGame) {
-    toggleHomeModal(true);
-  } else {
-    goHomeDirect();
-  }
-}
-
-function toggleHomeModal(show) {
-  document.getElementById('home-modal').classList.toggle('hidden', !show);
-}
-
-function confirmGoHome() {
-  toggleHomeModal(false);
-  goHomeDirect();
-}
-
-function goHomeDirect() {
-  document.getElementById('screen-game').classList.add('hidden');
-  document.getElementById('screen-result').classList.add('hidden');
-  document.getElementById('screen-start').classList.remove('hidden');
-  document.getElementById('btn-home').classList.add('hidden');
-}
-
-// --- TEACHER DEMO MODE (GROUPED BY STAGE: 1-8, 9-16, 17-20) ---
-function toggleTeacherMode() {
-  state.teacherMode = !state.teacherMode;
-  const btn = document.getElementById('btn-teacher');
-  const bar = document.getElementById('teacher-bar');
-  btn.classList.toggle('active', state.teacherMode);
-  bar.classList.toggle('hidden', !state.teacherMode);
-
-  if (state.teacherMode) {
-    if (!document.getElementById('screen-start').classList.contains('hidden')) {
-      initSession();
-    }
-    renderTeacherBar();
-  }
-}
-
-function renderTeacherBar() {
-  const container = document.getElementById('teacher-groups');
-  container.innerHTML = '';
-  const isZh = state.lang === 'zh';
-
-  const groups = [
-    { label: isZh ? '第1關(寫點):' : 'L1(Write):', start: 0, end: 7 },
-    { label: isZh ? '第2關(標點):' : 'L2(Plot):', start: 8, end: 15 },
-    { label: isZh ? '第3關(交點):' : 'L3(Cross):', start: 16, end: 19 }
-  ];
-
-  groups.forEach(g => {
-    const grpDiv = document.createElement('div');
-    grpDiv.className = 't-group';
-    const lbl = document.createElement('span');
-    lbl.className = 't-group-lbl';
-    lbl.textContent = g.label;
-    grpDiv.appendChild(lbl);
-
-    for (let i = g.start; i <= g.end; i++) {
-      const b = document.createElement('button');
-      b.className = 'teacher-q-btn' + (state.currentIndex === i ? ' current' : '');
-      b.textContent = `${i + 1}`;
-      b.onclick = () => {
-        if (document.getElementById('screen-game').classList.contains('hidden')) {
-          document.getElementById('screen-result').classList.add('hidden');
-          document.getElementById('screen-start').classList.add('hidden');
-          document.getElementById('screen-game').classList.remove('hidden');
-          document.getElementById('btn-home').classList.remove('hidden');
-        }
-        loadQuestion(i);
-        renderTeacherBar();
-      };
-      grpDiv.appendChild(b);
-    }
-    container.appendChild(grpDiv);
-  });
-}
-
-// --- GAME FLOW ---
-function startGame() {
-  initSession();
-}
-
-function initSession() {
-  state.questions = generateQuestions();
-  state.score = 0;
-  state.stageScores = [0, 0, 0];
-  state.logs = [];
-  state.startTime = new Date();
-
-  document.getElementById('screen-start').classList.add('hidden');
-  document.getElementById('screen-result').classList.add('hidden');
-  document.getElementById('screen-game').classList.remove('hidden');
-  document.getElementById('btn-home').classList.remove('hidden');
-
-  if (state.teacherMode) renderTeacherBar();
-  loadQuestion(0);
-}
-
-function restartGame() {
-  initSession();
-}
-
-function loadQuestion(idx) {
-  state.currentIndex = idx;
-  state.attempt = 1;
-  state.finished = false;
-  state.helperArrows = null;
-  state.snapped = { x: 0, y: 0 };
-  state.activeBox = 'x';
-  state.valX = '';
-  state.valY = '';
-  state.s3Step = 0;
-  state.s3Points = [];
-
-  if (state.teacherMode) renderTeacherBar();
-  renderQuestion();
-  requestAnimationFrame(resizeCanvas);
-}
-
-function renderQuestion() {
-  const q = state.questions[state.currentIndex];
-  const t = TEXT[state.lang];
-  const isZh = state.lang === 'zh';
-
-  document.getElementById('hud-stage').textContent = t.stages[q.stage];
-  document.getElementById('hud-qnum').textContent = isZh
-    ? `第 ${state.currentIndex + 1} / ${TOTAL_QUESTIONS} 題`
-    : `Question ${state.currentIndex + 1} / ${TOTAL_QUESTIONS}`;
-  document.getElementById('hud-score').textContent = state.score;
-
-  // Grouped Progress Dots (8 + 8 + 4 = 20 dots)
-  const dotsWrap = document.getElementById('hud-dots');
-  dotsWrap.innerHTML = '';
-  const ranges = [[0, 7], [8, 15], [16, 19]];
-  ranges.forEach(([s, e]) => {
-    const grp = document.createElement('div');
-    grp.className = 'dots-group';
-    for (let i = s; i <= e; i++) {
-      const d = document.createElement('div');
-      d.className = 'dot';
-      if (i === state.currentIndex) d.classList.add('active');
-      else if (state.logs[i]) d.classList.add(state.logs[i].earned > 0 ? 'pass' : 'fail');
-      grp.appendChild(d);
-    }
-    dotsWrap.appendChild(grp);
-  });
-
-  // Scale warning
-  const scAlert = document.getElementById('scale-alert');
-  if (q.showScaleWarning) {
-    scAlert.classList.remove('hidden');
-    scAlert.textContent = isZh ? `⚠️ 注意刻度：每格 = ${q.scale} 單位！` : `⚠️ Scale: 1 grid = ${q.scale} units!`;
-  } else {
-    scAlert.classList.add('hidden');
-  }
-
-  document.getElementById('q-tag').textContent = isZh ? q.tagZh : q.tagEn;
-  const attEl = document.getElementById('q-attempt');
-  if (state.finished) {
-    attEl.textContent = t.attDone;
-    attEl.className = 'attempt-badge att-done';
-  } else if (state.attempt === 1) {
-    attEl.textContent = t.att1;
-    attEl.className = 'attempt-badge att-1';
-  } else {
-    attEl.textContent = t.att2;
-    attEl.className = 'attempt-badge att-2';
-  }
-
-  // Stage 3 UI
-  const s3Box = document.getElementById('s3-tracker');
-  if (q.mode === 'stage3') {
-    s3Box.classList.remove('hidden');
-    document.getElementById('s3-tracker-title').textContent = isZh ? '尋寶任務進度：' : 'Treasure Hunt Progress:';
-    const labels = isZh ? ['1. 點 A', '2. 點 B', '3. 點 C', '4. 點 D', '5. 交點'] : ['1. Pt A', '2. Pt B', '3. Pt C', '4. Pt D', '5. Cross'];
-    for (let s = 0; s < 5; s++) {
-      const p = document.getElementById(`s3-p${s}`);
-      p.textContent = labels[s];
-      p.className = 's3-pill' + (s < state.s3Step ? ' done' : (s === state.s3Step ? ' active' : ''));
-    }
-
-    if (state.s3Step < 4) {
-      const pt = q.points[state.s3Step];
-      document.getElementById('q-title').textContent = isZh
-        ? `請點擊標出點 ${pt.label}(${pt.x}, ${pt.y})`
-        : `Tap the grid to plot point ${pt.label}(${pt.x}, ${pt.y})`;
-      document.getElementById('q-sub').textContent = isZh
-        ? (state.s3Step < 2 ? '標出 A 與 B 後將自動連成藍色線段 AB。' : '標出 C 與 D 後將自動連成紅色虛線 CD。')
-        : (state.s3Step < 2 ? 'Plotting A & B draws blue segment AB.' : 'Plotting C & D draws red dashed segment CD.');
-    } else {
-      document.getElementById('q-title').textContent = isZh
-        ? '兩條線段已相交！請輸入交點坐標 (x, y)：'
-        : 'Segments intersect! Enter intersection coordinates (x, y):';
-      document.getElementById('q-sub').textContent = isZh
-        ? '觀察藍色實線 AB 與紅色虛線 CD 的交叉點。'
-        : 'Read the coordinates where blue solid line AB and red dashed line CD cross.';
-    }
-  } else {
-    s3Box.classList.add('hidden');
-    document.getElementById('q-title').textContent = isZh ? q.titleZh : q.titleEn;
-    document.getElementById('q-sub').textContent = isZh ? q.subZh : q.subEn;
-  }
-
-  // Toggle panels
-  const pPlot = document.getElementById('panel-plot');
-  const pKey = document.getElementById('panel-keypad');
-  const btnNext = document.getElementById('btn-next');
-  const hintTxt = document.getElementById('canvas-hint');
-  const isPlotting = (q.mode === 'plot') || (q.mode === 'stage3' && state.s3Step < 4);
-
-  if (state.finished) {
-    pPlot.classList.add('hidden');
-    pKey.classList.add('hidden');
-    btnNext.classList.remove('hidden');
-    btnNext.textContent = state.currentIndex === (TOTAL_QUESTIONS - 1) ? t.btnFinish : t.btnNext;
-  } else {
-    btnNext.classList.add('hidden');
-    if (isPlotting) {
-      pPlot.classList.remove('hidden');
-      pKey.classList.add('hidden');
-      hintTxt.textContent = t.hintTap;
-    } else {
-      pPlot.classList.add('hidden');
-      pKey.classList.remove('hidden');
-      hintTxt.textContent = t.hintRead;
-      updateKeypadUI();
-    }
-  }
-
-  if (!state.finished && state.attempt === 1 && !(q.mode === 'stage3' && state.s3Step > 0)) {
-    document.getElementById('feedback-box').classList.add('hidden');
-  }
-
-  drawCanvas();
-}
-
-// --- TOUCH KEYPAD HANDLERS (PURE INTEGERS ONLY) ---
-function setActiveBox(axis) {
-  state.activeBox = axis;
-  playBeep('tap');
-  updateKeypadUI();
-}
-
-function updateKeypadUI() {
-  const bx = document.getElementById('box-x');
-  const by = document.getElementById('box-y');
-  bx.textContent = state.valX === '' ? '?' : state.valX;
-  by.textContent = state.valY === '' ? '?' : state.valY;
-  bx.className = 'coord-box' + (state.activeBox === 'x' ? ' active-x' : '');
-  by.className = 'coord-box' + (state.activeBox === 'y' ? ' active-y' : '');
-}
-
-function pressKey(ch) {
-  playBeep('tap');
-  let cur = state.activeBox === 'x' ? state.valX : state.valY;
-  if (ch === '-') {
-    cur = cur.startsWith('-') ? cur.slice(1) : '-' + cur;
-  } else {
-    if (cur.length < 4) cur += ch;
-  }
-  if (state.activeBox === 'x') state.valX = cur;
-  else state.valY = cur;
-  updateKeypadUI();
-}
-
-function pressBack() {
-  playBeep('tap');
-  if (state.activeBox === 'x') state.valX = state.valX.slice(0, -1);
-  else state.valY = state.valY.slice(0, -1);
-  updateKeypadUI();
-}
-
-// --- ANSWER EVALUATION & DIAGNOSTICS ---
-function showFeedback(type, title, msg) {
-  const box = document.getElementById('feedback-box');
-  box.className = 'feedback-box ' + (type === 'ok' ? 'fb-correct' : (type === 'retry' ? 'fb-retry' : 'fb-wrong'));
-  document.getElementById('fb-title').textContent = title;
-  document.getElementById('fb-msg').textContent = msg;
-}
-
-function getDiagnosticHint(q, ux, uy) {
-  const tx = q.target.x, ty = q.target.y;
-  const isZh = state.lang === 'zh';
-
-  if (ux === ty && uy === tx && tx !== ty) {
-    return isZh
-      ? '你把 x 坐標與 y 坐標對調了！記住：「先左右（水平 x 軸），後上下（垂直 y 軸）」。'
-      : 'You swapped x and y! Remember: horizontal (x-axis) first, vertical (y-axis) second.';
-  }
-  if (Math.abs(ux) === Math.abs(tx) && Math.abs(uy) === Math.abs(ty) && (ux !== tx || uy !== ty)) {
-    return isZh
-      ? '數字大小對了，但正負方向錯了！在原點左方（負 x）或原點下方（負 y）必須加上負號「−」。'
-      : 'Magnitude is right, but sign is wrong! Points left of O (negative x) or below O (negative y) need "−".';
-  }
-  if ((tx === 0 || ty === 0) && (ux === 0 || uy === 0)) {
-    return isZh
-      ? (tx === 0 ? '這點在 y 軸上，左右沒有移動，x 坐標必須是 0，即 (0, y)！' : '這點在 x 軸上，上下沒有移動，y 坐標必須是 0，即 (x, 0)！')
-      : (tx === 0 ? 'This point lies on the y-axis, so x must be 0: (0, y)!' : 'This point lies on the x-axis, so y must be 0: (x, 0)!');
-  }
-  if (q.scale > 1 && (ux * q.scale === tx || uy * q.scale === ty)) {
-    return isZh
-      ? `你只數了格數！請看刻度，每 1 格代表 ${q.scale} 個單位（格數 × ${q.scale}）。`
-      : `You counted grid squares instead of units! Each division represents ${q.scale} units.`;
-  }
-  return isZh
-    ? '請跟隨坐標平面上的藍色（先水平 x）與紅色（後垂直 y）提示箭頭再試一次！'
-    : 'Follow the blue (horizontal x) and red (vertical y) helper arrows on the plane and try again!';
-}
-
-function submitPlot() {
-  if (state.finished) return;
-  const q = state.questions[state.currentIndex];
-  const ux = state.snapped.x, uy = state.snapped.y;
-  const isZh = state.lang === 'zh';
-
-  if (q.mode === 'stage3' && state.s3Step < 4) {
-    const pt = q.points[state.s3Step];
-    if (ux === pt.x && uy === pt.y) {
-      playBeep('ok');
-      state.s3Points.push({ ...pt });
-      state.s3Step++;
-      state.helperArrows = null;
-      if (state.s3Step < 4) {
-        showFeedback('ok',
-          isZh ? `✅ 成功標出點 ${pt.label}(${pt.x}, ${pt.y})！` : `✅ Plotted ${pt.label}(${pt.x}, ${pt.y})!`,
-          isZh ? `請繼續標出下一個點 ${q.points[state.s3Step].label}。` : `Now plot point ${q.points[state.s3Step].label}.`
-        );
-      } else {
-        showFeedback('ok',
-          isZh ? '🎉 四點連線完成！' : '🎉 Both segments drawn!',
-          isZh ? '請觀察兩條線段的交點，並在右側輸入寶藏坐標 (x, y)。' : 'Read the intersection of AB and CD and enter (x, y).'
-        );
+  <script>
+    /**
+     * ============================================================================
+     * RECTANGULAR COORDINATE SYSTEM (直角坐標系簡介)
+     * Single-File, Zero-External-Dependency Interactive Learning Game
+     * ============================================================================
+     */
+
+    const state = {
+      lang: 'zh',
+      muted: false,
+      demoMode: false,
+      mode: 'all', // 'all' (20 Qs) | 1 (8 Qs) | 2 (8 Qs) | 3 (4 Qs)
+      questions: [],
+      qIndex: 0,
+      scores: [], // null | 10 | 5 | 0
+      attempt: 1, // 1 or 2
+      locked: false,
+      startTime: 0,
+      elapsedSec: 0,
+      verifyCode: '',
+      // Input state for Level 1 & Level 3 Step 3
+      activeBox: 'x', // 'x' | 'y'
+      valX: '',
+      valY: '',
+      // Canvas plotting state for Level 2 & Level 3
+      hoverGrid: null, // { gx, gy }
+      plottedPt: null, // { gx, gy } for Level 2
+      // Level 3 strict step state
+      l3Step: 1, // 1: plot A & B, 2: plot C & D, 3: input intersection (x, y)
+      l3FoundA: false,
+      l3FoundB: false,
+      l3FoundC: false,
+      l3FoundD: false,
+      l3ErrorFlash: null, // { gx, gy, msg }
+      // Wrong attempt visual hints
+      showHintLines: false,
+      mistakeRecords: []
+    };
+
+    const I18N = {
+      zh: {
+        appTitle: '直角坐標系簡介',
+        tipsBtn: '溫習小錦囊',
+        demoBtn: '教師示範',
+        homeBtn: '首頁',
+        scoringTitle: '📋 計分說明',
+        totalCap: '總滿分：20 題 • 200 分',
+        rule1Pts: '+10 分（第一次答對）',
+        rule1Desc: '直接答對獲得該題全部 10 分',
+        rule2Pts: '+5 分（第二次答對）',
+        rule2Desc: '首次答錯觸發視覺提示與診斷，修正後得 5 分',
+        rule3Pts: '0 分（兩次皆錯）',
+        rule3Desc: '顯示標準答案與清晰圖解後進入下一題',
+        startAllBtn: '🚀 開始挑戰（全套 20 題 • 200 分）',
+        clearBtn: '清除',
+        submitBtn: '提交答案 ✓',
+        resetPlotBtn: '↺ 清除重標',
+        submitPlotBtn: '確認標點位置 ✓',
+        nextBtn: '下一題 →',
+        sumScoreLbl: '總得分',
+        sumTimeLbl: '完成時間',
+        sumCodeLbl: '成績驗證碼',
+        dlPngBtn: '📥 下載成績圖卡 (PNG)',
+        retryBtn: '🔄 再挑戰一次（全新題組）',
+        mistakeBtn: '📋 查看錯題重溫清單',
+        tipsModalTitle: '💡 直角坐標系溫習小錦囊',
+        gotItBtn: '明白了，繼續作答',
+        confirmHomeTitle: '⚠️ 確定要返回首頁嗎？',
+        confirmHomeDesc: '現在返回首頁將會清空本局作答進度與得分。',
+        cancelBtn: '繼續作答',
+        confirmExitBtn: '確定返回首頁',
+        tipsList: [
+          '<strong>1. 先橫後直 (x, y)：</strong>有序數對中，第一個數是 <strong>x 坐標</strong>（由原點 O 向右為正、向左為負），第二個數是 <strong>y 坐標</strong>（向上為正、向下為負）。',
+          '<strong>2. 坐標軸上的點：</strong>在 <strong>x 軸</strong>上的點，y 坐標必為 0，即 <code>(a, 0)</code>；在 <strong>y 軸</strong>上的點，x 坐標必為 0，即 <code>(0, b)</code>。',
+          '<strong>3. 負 y 軸易錯點：</strong>原點 O 正下方的點位於負 y 軸上，例如向下 3 格應寫作 <code>(0, -3)</code>，切勿寫成 <code>(-3, 0)</code>。',
+          '<strong>4. 留意坐標軸標度：</strong>讀點或標點前，務必先看清楚每一格代表 <strong>1、2 還是 5 單位</strong>！'
+        ],
+        levels: [
+          {
+            id: 1,
+            meta: '第 1 關（8 題 • 80 分）',
+            title: '讀點寫坐標',
+            desc: '觀察平面上的點，使用右側數字鍵盤寫出其坐標 (x, y)，涵蓋四個象限、負 y 軸及不同標度。'
+          },
+          {
+            id: 2,
+            meta: '第 2 關（8 題 • 80 分）',
+            title: '看坐標標點',
+            desc: '根據指定坐標在直角坐標平面點擊定位，訓練準確對照 x 軸與 y 軸刻度。'
+          },
+          {
+            id: 3,
+            meta: '第 3 關（4 題 • 40 分）',
+            title: '海盜尋寶連線交點',
+            desc: '先分步標出端點 A、B 與 C、D 連成兩條線段，再輸入兩線段的整數交點坐標。'
+          }
+        ]
+      },
+      en: {
+        appTitle: 'Introduction to Rectangular Coordinate System',
+        tipsBtn: 'Study Tips',
+        demoBtn: 'Teacher Demo',
+        homeBtn: 'Home',
+        scoringTitle: '📋 Scoring Rules',
+        totalCap: 'Total: 20 Questions • 200 pts',
+        rule1Pts: '+10 pts (1st Try Correct)',
+        rule1Desc: 'Full 10 points for answering correctly on the first attempt',
+        rule2Pts: '+5 pts (2nd Try Correct)',
+        rule2Desc: '1st wrong triggers visual hints & diagnosis; 5 pts on 2nd try',
+        rule3Pts: '0 pts (Both Wrong)',
+        rule3Desc: 'Reveals standard answer & clean diagram before next question',
+        startAllBtn: '🚀 Start Challenge (All 20 Qs • 200 pts)',
+        clearBtn: 'Clear',
+        submitBtn: 'Submit ✓',
+        resetPlotBtn: '↺ Reset Point',
+        submitPlotBtn: 'Confirm Position ✓',
+        nextBtn: 'Next Question →',
+        sumScoreLbl: 'Total Score',
+        sumTimeLbl: 'Time Taken',
+        sumCodeLbl: 'Verification Code',
+        dlPngBtn: '📥 Download Certificate (PNG)',
+        retryBtn: '🔄 Play Again (New Questions)',
+        mistakeBtn: '📋 View Mistake Review',
+        tipsModalTitle: '💡 Rectangular Coordinate System Tips',
+        gotItBtn: 'Got it, continue',
+        confirmHomeTitle: '⚠️ Return to Home Screen?',
+        confirmHomeDesc: 'Returning to the home screen will reset your current progress and score.',
+        cancelBtn: 'Continue Playing',
+        confirmExitBtn: 'Return Home',
+        tipsList: [
+          '<strong>1. Horizontal then Vertical (x, y):</strong> The first number is the <strong>x-coordinate</strong> (right +, left −), and the second is the <strong>y-coordinate</strong> (up +, down −).',
+          '<strong>2. Points on Axes:</strong> Points on the <strong>x-axis</strong> have y = 0: <code>(a, 0)</code>. Points on the <strong>y-axis</strong> have x = 0: <code>(0, b)</code>.',
+          '<strong>3. Negative y-axis Trap:</strong> A point directly below origin O lies on the negative y-axis, e.g., <code>(0, -3)</code>, NOT <code>(-3, 0)</code>.',
+          '<strong>4. Check the Axis Scale:</strong> Always check whether 1 grid square represents <strong>1, 2, or 5 units</strong> before reading or plotting!'
+        ],
+        levels: [
+          {
+            id: 1,
+            meta: 'Level 1 (8 Qs • 80 pts)',
+            title: 'Read Coordinates',
+            desc: 'Read plotted points across all 4 quadrants, axes, and varied scales using the custom keypad.'
+          },
+          {
+            id: 2,
+            meta: 'Level 2 (8 Qs • 80 pts)',
+            title: 'Plot Coordinates',
+            desc: 'Tap the coordinate plane to plot given points accurately without cursor value readouts.'
+          },
+          {
+            id: 3,
+            meta: 'Level 3 (4 Qs • 40 pts)',
+            title: 'Treasure Intersection',
+            desc: 'Plot endpoints A, B and C, D step-by-step to draw two segments, then find their integer intersection.'
+          }
+        ]
       }
-      renderQuestion();
-    } else {
-      playBeep('err');
-      state.helperArrows = { x: pt.x, y: pt.y };
-      showFeedback('retry',
-        isZh ? `⚠️ 位置有誤（你標在 (${ux}, ${uy})）` : `⚠️ Incorrect (You plotted (${ux}, ${uy}))`,
-        isZh ? `跟隨提示箭頭找出 ${pt.label}(${pt.x}, ${pt.y}) 再按確定。` : `Follow the helper arrows to locate ${pt.label}(${pt.x}, ${pt.y}).`
-      );
-      drawCanvas();
-    }
-    return;
-  }
-
-  evaluateAnswer(ux === q.target.x && uy === q.target.y, `(${ux}, ${uy})`, `(${q.target.x}, ${q.target.y})`, ux, uy);
-}
-
-function submitKeypad() {
-  if (state.finished) return;
-  const q = state.questions[state.currentIndex];
-  const isZh = state.lang === 'zh';
-
-  if (state.valX === '' || state.valY === '' || state.valX === '-' || state.valY === '-' || isNaN(Number(state.valX)) || isNaN(Number(state.valY))) {
-    playBeep('err');
-    showFeedback('retry',
-      isZh ? '請輸入完整的整數 x 與 y 數值' : 'Enter both integer x and y values',
-      isZh ? '點擊上方括號內的 x 與 y 框格切換輸入。' : 'Tap the x and y boxes above to enter integers.'
-    );
-    return;
-  }
-  const ux = parseInt(state.valX, 10);
-  const uy = parseInt(state.valY, 10);
-  evaluateAnswer(ux === q.target.x && uy === q.target.y, `(${ux}, ${uy})`, `(${q.target.x}, ${q.target.y})`, ux, uy);
-}
-
-function evaluateAnswer(isCorrect, userStr, ansStr, ux, uy) {
-  const q = state.questions[state.currentIndex];
-  const isZh = state.lang === 'zh';
-
-  if (isCorrect) {
-    const pts = state.attempt === 1 ? 10 : 5;
-    state.score += pts;
-    state.stageScores[q.stage] += pts;
-    state.finished = true;
-    state.helperArrows = { x: q.target.x, y: q.target.y };
-    playBeep('ok');
-    state.logs[state.currentIndex] = {
-      qNum: q.id,
-      titleZh: q.mode === 'stage3' ? `海盜尋寶連線交點 (${q.id - 16})` : q.titleZh,
-      titleEn: q.mode === 'stage3' ? `Treasure Intersection (${q.id - 16})` : q.titleEn,
-      userAns: userStr, correctAns: ansStr, earned: pts
     };
-    showFeedback('ok',
-      isZh ? `🎉 答對了！獲得 +${pts} 分` : `🎉 Correct! +${pts} pts`,
-      isZh ? `標準答案正是 ${ansStr}。` : `The exact coordinates are ${ansStr}.`
-    );
-    renderQuestion();
-  } else if (state.attempt === 1) {
-    state.attempt = 2;
-    state.helperArrows = { x: q.target.x, y: q.target.y };
-    playBeep('err');
-    showFeedback('retry',
-      isZh ? `💡 你選擇了 ${userStr}，差一點點！再試一次（答對可得 5 分）` : `💡 You entered ${userStr} — Almost! Try Again (5 pts)`,
-      getDiagnosticHint(q, ux, uy)
-    );
-    renderQuestion();
-  } else {
-    state.finished = true;
-    state.snapped = { x: q.target.x, y: q.target.y };
-    state.helperArrows = { x: q.target.x, y: q.target.y };
-    playBeep('err');
-    state.logs[state.currentIndex] = {
-      qNum: q.id,
-      titleZh: q.mode === 'stage3' ? `海盜尋寶連線交點 (${q.id - 16})` : q.titleZh,
-      titleEn: q.mode === 'stage3' ? `Treasure Intersection (${q.id - 16})` : q.titleEn,
-      userAns: userStr, correctAns: ansStr, earned: 0
-    };
-    showFeedback('wrong',
-      isZh ? '❌ 兩次嘗試未中（0 分）' : '❌ Out of attempts (0 pts)',
-      isZh ? `正確答案是 ${ansStr}，請觀察網格上的標示位置。` : `The correct answer is ${ansStr}.`
-    );
-    renderQuestion();
-  }
-}
 
-function nextQuestion() {
-  if (state.currentIndex < TOTAL_QUESTIONS - 1) loadQuestion(state.currentIndex + 1);
-  else finishGame();
-}
+    // --- WEB AUDIO SYNTHESIZED SOUND EFFECTS (ZERO EXTERNAL FILES) ---
+    let audioCtx = null;
+    function playTone(type) {
+      if (state.muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
 
-function finishGame() {
-  state.endTime = new Date();
-  document.getElementById('screen-game').classList.add('hidden');
-  document.getElementById('screen-result').classList.remove('hidden');
-  renderCertificate();
-  renderReviewList();
-}
-
-// --- STRICT 1:1 SQUARE CARTESIAN GRID CANVAS ENGINE ---
-const canvas = document.getElementById('grid-canvas');
-const ctx = canvas.getContext('2d');
-
-function resizeCanvas() {
-  const container = document.getElementById('canvas-container');
-  if (!container) return;
-  const rect = container.getBoundingClientRect();
-  const side = Math.floor(Math.min(rect.width, rect.height));
-  if (side <= 0) return;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = side * dpr;
-  canvas.height = side * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawCanvas();
-}
-window.addEventListener('resize', resizeCanvas);
-
-function getMetrics(q, side) {
-  const margin = Math.round(side * 0.11);
-  const inner = side - margin * 2;
-  const range = q.max - q.min;
-  const unitPx = inner / range;
-  return { margin, inner, range, unitPx };
-}
-
-function mathToCanvas(mx, my, q, side) {
-  const { margin, unitPx } = getMetrics(q, side);
-  const gx = mx / q.scale;
-  const gy = my / q.scale;
-  return {
-    px: margin + (gx - q.min) * unitPx,
-    py: side - margin - (gy - q.min) * unitPx
-  };
-}
-
-function canvasToMath(px, py, q, side) {
-  const { margin, unitPx } = getMetrics(q, side);
-  let gx = q.min + (px - margin) / unitPx;
-  let gy = q.min + (side - margin - py) / unitPx;
-  gx = Math.max(q.min, Math.min(q.max, gx));
-  gy = Math.max(q.min, Math.min(q.max, gy));
-  const sx = Math.round(gx);
-  const sy = Math.round(gy);
-  return {
-    x: sx * q.scale,
-    y: sy * q.scale
-  };
-}
-
-function handlePointerEvent(e) {
-  if (state.finished) return;
-  const q = state.questions[state.currentIndex];
-  const isPlotting = (q.mode === 'plot') || (q.mode === 'stage3' && state.s3Step < 4);
-  if (!isPlotting) return;
-
-  const rect = canvas.getBoundingClientRect();
-  const cx = e.touches ? e.touches[0].clientX : e.clientX;
-  const cy = e.touches ? e.touches[0].clientY : e.clientY;
-  const snapped = canvasToMath(cx - rect.left, cy - rect.top, q, rect.width);
-
-  if (snapped.x !== state.snapped.x || snapped.y !== state.snapped.y) {
-    state.snapped = snapped;
-    playBeep('tap');
-    drawCanvas();
-  }
-}
-
-canvas.addEventListener('mousedown', (e) => { state.dragging = true; handlePointerEvent(e); });
-canvas.addEventListener('mousemove', (e) => { if (state.dragging) handlePointerEvent(e); });
-window.addEventListener('mouseup', () => { state.dragging = false; });
-
-canvas.addEventListener('touchstart', (e) => { state.dragging = true; handlePointerEvent(e); }, { passive: false });
-canvas.addEventListener('touchmove', (e) => { if (state.dragging) { e.preventDefault(); handlePointerEvent(e); } }, { passive: false });
-window.addEventListener('touchend', () => { state.dragging = false; });
-
-function drawCanvas() {
-  const q = state.questions[state.currentIndex];
-  if (!q) return;
-  const rect = canvas.getBoundingClientRect();
-  const side = Math.floor(Math.min(rect.width, rect.height));
-  if (side <= 0) return;
-
-  const { margin, unitPx } = getMetrics(q, side);
-  ctx.clearRect(0, 0, side, side);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, side, side);
-
-  // Subtle Quadrant Labels
-  ctx.font = 'bold 11px sans-serif';
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
-  ctx.textAlign = 'center';
-  ctx.fillText('I (+,+)', side - margin - unitPx * 1.3, margin + unitPx * 0.8);
-  ctx.fillText('II (−,+)', margin + unitPx * 1.3, margin + unitPx * 0.8);
-  ctx.fillText('III (−,−)', margin + unitPx * 1.3, side - margin - unitPx * 0.6);
-  ctx.fillText('IV (+,−)', side - margin - unitPx * 1.3, side - margin - unitPx * 0.6);
-
-  // Grid Lines (Full positive AND negative x & y)
-  for (let g = q.min; g <= q.max; g++) {
-    const p = margin + (g - q.min) * unitPx;
-    ctx.strokeStyle = g === 0 ? '#0f172a' : '#cbd5e1';
-    ctx.lineWidth = g === 0 ? 2.4 : 1;
-    ctx.beginPath(); ctx.moveTo(p, margin); ctx.lineTo(p, side - margin); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(margin, p); ctx.lineTo(side - margin, p); ctx.stroke();
-  }
-
-  // Axes Arrows & Labels (x, y, O)
-  const origin = mathToCanvas(0, 0, q, side);
-
-  drawArrowHead(side - margin + 12, origin.py, 0, '#0284c7');
-  ctx.fillStyle = '#0284c7';
-  ctx.font = 'italic bold 16px sans-serif';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('x', side - margin + 16, origin.py);
-
-  drawArrowHead(origin.px, margin - 12, -Math.PI / 2, '#e11d48');
-  ctx.fillStyle = '#e11d48';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText('y', origin.px, margin - 16);
-
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 12px sans-serif';
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'top';
-  ctx.fillText('O', origin.px - 6, origin.py + 5);
-
-  // Tick Numbers (All positive and negative x & y integers)
-  ctx.font = 'bold 11px sans-serif';
-  ctx.fillStyle = '#334155';
-  for (let g = q.min; g <= q.max; g++) {
-    if (g === 0) continue;
-    const px = margin + (g - q.min) * unitPx;
-    const py = side - margin - (g - q.min) * unitPx;
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText(`${g * q.scale}`, px, origin.py + 6);
-
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(`${g * q.scale}`, origin.px - 7, py);
-  }
-
-  // Diagnostic Helper Arrows
-  if (state.helperArrows) {
-    const dest = mathToCanvas(state.helperArrows.x, state.helperArrows.y, q, side);
-    if (state.helperArrows.x !== 0) {
-      drawDashedArrow(origin.px, origin.py, dest.px, origin.py, '#0284c7');
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {}
     }
-    if (state.helperArrows.y !== 0) {
-      drawDashedArrow(dest.px, origin.py, dest.px, dest.py, '#e11d48');
-    }
-  }
 
-  // Stage 1 Read Marker
-  if (q.mode === 'read') {
-    const pt = mathToCanvas(q.target.x, q.target.y, q, side);
-    drawMarker(pt.px, pt.py, q.ptName, '#e11d48', 'circle');
-  }
+    function toggleMute() {
+      state.muted = !state.muted;
+      document.getElementById('mute-icon').textContent = state.muted ? '🔇' : '🔊';
+    }
 
-  // Stage 3 Segments & Intersection Treasure
-  if (q.mode === 'stage3') {
-    if (state.s3Points.length >= 2) {
-      const pA = mathToCanvas(state.s3Points[0].x, state.s3Points[0].y, q, side);
-      const pB = mathToCanvas(state.s3Points[1].x, state.s3Points[1].y, q, side);
-      ctx.strokeStyle = '#0284c7';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py); ctx.stroke();
+    function toggleDemoMode() {
+      state.demoMode = !state.demoMode;
+      const btn = document.getElementById('btn-demo-toggle');
+      if (state.demoMode) btn.classList.add('active-demo');
+      else btn.classList.remove('active-demo');
+      if (!document.getElementById('screen-play').classList.contains('hidden')) {
+        renderProgressBar();
+      }
     }
-    if (state.s3Points.length >= 4) {
-      const pC = mathToCanvas(state.s3Points[2].x, state.s3Points[2].y, q, side);
-      const pD = mathToCanvas(state.s3Points[3].x, state.s3Points[3].y, q, side);
-      ctx.strokeStyle = '#e11d48';
-      ctx.lineWidth = 3.5;
-      ctx.setLineDash([8, 5]);
-      ctx.beginPath(); ctx.moveTo(pC.px, pC.py); ctx.lineTo(pD.px, pD.py); ctx.stroke();
-      ctx.setLineDash([]);
+
+    function toggleLang() {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      document.getElementById('lang-label').textContent = state.lang === 'zh' ? 'English' : '繁體中文';
+      applyTranslations();
+      renderHomeLevels();
+      if (!document.getElementById('screen-play').classList.contains('hidden')) {
+        renderCurrentQuestion(true);
+      }
+      if (!document.getElementById('screen-summary').classList.contains('hidden')) {
+        renderSummaryScreen();
+      }
     }
-    state.s3Points.forEach((pt, idx) => {
-      const p = mathToCanvas(pt.x, pt.y, q, side);
-      const isAB = idx < 2;
-      drawMarker(p.px, p.py, `${pt.label}(${pt.x},${pt.y})`, isAB ? '#0284c7' : '#e11d48', isAB ? 'circle' : 'cross');
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+
+    function openHintModal() {
+      const body = document.getElementById('hint-modal-body');
+      body.innerHTML = I18N[state.lang].tipsList
+        .map(t => `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;">${t}</div>`)
+        .join('');
+      document.getElementById('modal-hint').classList.remove('hidden');
+    }
+
+    function closeHintModal() {
+      document.getElementById('modal-hint').classList.add('hidden');
+    }
+
+    function requestGoHome() {
+      document.getElementById('modal-confirm-home').classList.remove('hidden');
+    }
+
+    function closeConfirmHome() {
+      document.getElementById('modal-confirm-home').classList.add('hidden');
+    }
+
+    function confirmGoHome() {
+      closeConfirmHome();
+      document.getElementById('screen-play').classList.add('hidden');
+      document.getElementById('screen-summary').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      document.getElementById('btn-home').classList.add('hidden');
+      document.getElementById('live-score-pill').classList.add('hidden');
+      renderHomeLevels();
+    }
+
+    // --- HOME SCREEN ---
+    function renderHomeLevels() {
+      const grid = document.getElementById('home-levels-grid');
+      const dict = I18N[state.lang];
+      const colors = ['#0284c7', '#e11d48', '#d97706'];
+      grid.innerHTML = '';
+
+      dict.levels.forEach((lvl, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'level-card';
+        card.onclick = () => startChallenge(lvl.id);
+        card.innerHTML = `
+          <div>
+            <div class="lvl-meta" style="color:${colors[idx]};">${lvl.meta}</div>
+            <h3 class="lvl-title">${lvl.title}</h3>
+            <p class="lvl-desc">${lvl.desc}</p>
+          </div>
+          <div class="lvl-cta">
+            <span>${state.lang === 'zh' ? '單獨練習此關' : 'Practice Level'}</span>
+            <span>➔</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- DYNAMIC QUESTION GENERATOR WITH STRICT QUOTAS & REVERSE INTERSECTION ---
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generate8PointSpecs() {
+      // Quota for 8 questions:
+      // 4 (50%): Q1, Q2, Q3, Q4 (scale 1) -> guarantees Q3 & Q4 negative y practice
+      // 2 (25%): Axis points: one negative y-axis (0, -b), one x-axis (a, 0) (scale 1)
+      // 2 (25%): Scale variation (scale = 2 and scale = 5)
+      const specs = [];
+
+      // Q1, Q2, Q3, Q4 with scale = 1 (grid -5..5)
+      specs.push({ gx: randInt(1, 5), gy: randInt(1, 5), scale: 1, tag: 'Q1' });
+      specs.push({ gx: randInt(-5, -1), gy: randInt(1, 5), scale: 1, tag: 'Q2' });
+      specs.push({ gx: randInt(-5, -1), gy: randInt(-5, -1), scale: 1, tag: 'Q3' });
+      specs.push({ gx: randInt(1, 5), gy: randInt(-5, -1), scale: 1, tag: 'Q4' });
+
+      // 2 Axis points (mandatory negative y-axis + x-axis)
+      specs.push({ gx: 0, gy: randInt(-5, -1), scale: 1, tag: 'negY' });
+      specs.push({ gx: pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]), gy: 0, scale: 1, tag: 'xAxis' });
+
+      // 2 Varied scale points (1 grid = 2 units, 1 grid = 5 units)
+      const q34QuadA = Math.random() < 0.5 ? { sx: -1, sy: -1 } : { sx: 1, sy: -1 };
+      specs.push({ gx: q34QuadA.sx * randInt(1, 4), gy: q34QuadA.sy * randInt(1, 4), scale: 2, tag: 'scale2' });
+      specs.push({ gx: pick([-4, -3, -2, -1, 1, 2, 3, 4]), gy: pick([-4, -3, -2, -1, 1, 2, 3, 4]), scale: 5, tag: 'scale5' });
+
+      return shuffle(specs);
+    }
+
+    function generateIntersectionQuestion(idx) {
+      // Reverse-generation: lock integer intersection P(ix, iy) inside [-3, 3]
+      const ix = randInt(-2, 2);
+      const iy = randInt(-2, 2);
+      const scale = idx === 3 ? 2 : 1; // 1 of the 4 questions uses scale = 2
+
+      // Generate Segment 1 (AB) passing cleanly through (ix, iy) with integer endpoints in [-5, 5]
+      // Choose direction vector (dx1, dy1) from { (1,0), (0,1), (1,1), (1,-1) }
+      const dirs = [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [1, -1]
+      ];
+      const d1 = pick(dirs);
+      let d2 = pick(dirs);
+      while (d2[0] === d1[0] && d2[1] === d1[1]) {
+        d2 = pick(dirs);
+      }
+
+      const makeEndpoints = (dx, dy) => {
+        // Find valid k1 < 0 and k2 > 0 so ix + k*dx in [-5, 5] and iy + k*dy in [-5, 5]
+        let minK = -5, maxK = 5;
+        if (dx !== 0) {
+          const a = Math.ceil((-5 - ix) / dx);
+          const b = Math.floor((5 - ix) / dx);
+          minK = Math.max(minK, Math.min(a, b));
+          maxK = Math.min(maxK, Math.max(a, b));
+        }
+        if (dy !== 0) {
+          const a = Math.ceil((-5 - iy) / dy);
+          const b = Math.floor((5 - iy) / dy);
+          minK = Math.max(minK, Math.min(a, b));
+          maxK = Math.min(maxK, Math.max(a, b));
+        }
+        const kNeg = minK <= -1 ? randInt(Math.max(minK, -3), -1) : -1;
+        const kPos = maxK >= 1 ? randInt(1, Math.min(maxK, 3)) : 1;
+        return [
+          { gx: ix + kNeg * dx, gy: iy + kNeg * dy },
+          { gx: ix + kPos * dx, gy: iy + kPos * dy }
+        ];
+      };
+
+      const [gA, gB] = makeEndpoints(d1[0], d1[1]);
+      const [gC, gD] = makeEndpoints(d2[0], d2[1]);
+
+      return {
+        level: 3,
+        scale,
+        ptA: { name: 'A', gx: gA.gx, gy: gA.gy, x: gA.gx * scale, y: gA.gy * scale },
+        ptB: { name: 'B', gx: gB.gx, gy: gB.gy, x: gB.gx * scale, y: gB.gy * scale },
+        ptC: { name: 'C', gx: gC.gx, gy: gC.gy, x: gC.gx * scale, y: gC.gy * scale },
+        ptD: { name: 'D', gx: gD.gx, gy: gD.gy, x: gD.gx * scale, y: gD.gy * scale },
+        ansX: ix * scale,
+        ansY: iy * scale,
+        interGx: ix,
+        interGy: iy
+      };
+    }
+
+    function buildQuestionsForMode(mode) {
+      const qs = [];
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'P', 'Q', 'R', 'S', 'M', 'N', 'U', 'V'];
+
+      if (mode === 'all' || mode === 1) {
+        const l1Specs = generate8PointSpecs();
+        l1Specs.forEach((sp, i) => {
+          qs.push({
+            level: 1,
+            ptName: letters[i],
+            gx: sp.gx,
+            gy: sp.gy,
+            scale: sp.scale,
+            ansX: sp.gx * sp.scale,
+            ansY: sp.gy * sp.scale
+          });
+        });
+      }
+
+      if (mode === 'all' || mode === 2) {
+        const l2Specs = generate8PointSpecs();
+        l2Specs.forEach((sp, i) => {
+          qs.push({
+            level: 2,
+            ptName: letters[i + 8],
+            gx: sp.gx,
+            gy: sp.gy,
+            scale: sp.scale,
+            ansX: sp.gx * sp.scale,
+            ansY: sp.gy * sp.scale
+          });
+        });
+      }
+
+      if (mode === 'all' || mode === 3) {
+        for (let i = 0; i < 4; i++) {
+          qs.push(generateIntersectionQuestion(i));
+        }
+      }
+
+      return qs;
+    }
+
+    // --- GAMEPLAY CONTROLLER ---
+    function startChallenge(mode) {
+      state.mode = mode;
+      state.questions = buildQuestionsForMode(mode);
+      state.scores = new Array(state.questions.length).fill(null);
+      state.qIndex = 0;
+      state.startTime = Date.now();
+      state.mistakeRecords = [];
+
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-summary').classList.add('hidden');
+      document.getElementById('screen-play').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('live-score-pill').classList.remove('hidden');
+
+      renderCustomKeypad();
+      loadQuestion(0);
+    }
+
+    function restartSameMode() {
+      startChallenge(state.mode);
+    }
+
+    function loadQuestion(idx) {
+      state.qIndex = idx;
+      state.attempt = 1;
+      state.locked = false;
+      state.activeBox = 'x';
+      state.valX = '';
+      state.valY = '';
+      state.hoverGrid = null;
+      state.plottedPt = null;
+      state.l3Step = 1;
+      state.l3FoundA = false;
+      state.l3FoundB = false;
+      state.l3FoundC = false;
+      state.l3FoundD = false;
+      state.l3ErrorFlash = null;
+      state.showHintLines = false;
+
+      renderCurrentQuestion();
+    }
+
+    function updateLiveScore() {
+      const earned = state.scores.reduce((sum, s) => sum + (s || 0), 0);
+      const maxTotal = state.questions.length * 10;
+      document.getElementById('live-score-text').textContent = `${earned} / ${maxTotal}`;
+    }
+
+    function renderProgressBar() {
+      const bar = document.getElementById('q-dots-bar');
+      bar.innerHTML = '';
+      state.questions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        const sc = state.scores[idx];
+        let cls = 'q-dot';
+        if (idx === state.qIndex) cls += ' current';
+        else if (sc === 10) cls += ' pts10';
+        else if (sc === 5) cls += ' pts5';
+        else if (sc === 0) cls += ' pts0';
+
+        if (state.demoMode) {
+          cls += ' demo-clickable';
+          btn.onclick = () => loadQuestion(idx);
+        }
+        btn.className = cls;
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion(preserveFeedback = false) {
+      const q = state.questions[state.qIndex];
+      const isZh = state.lang === 'zh';
+      const total = state.questions.length;
+
+      updateLiveScore();
+      renderProgressBar();
+
+      document.getElementById('play-lvl-badge').textContent = isZh
+        ? `第 ${q.level} 關`
+        : `Level ${q.level}`;
+      document.getElementById('play-q-num').textContent = isZh
+        ? `第 ${state.qIndex + 1} / ${total} 題`
+        : `Question ${state.qIndex + 1} / ${total}`;
+
+      // Scale Reminder Badge
+      const scaleBadge = document.getElementById('scale-reminder-badge');
+      const scaleTxt = document.getElementById('scale-reminder-text');
+      const canvasScaleLbl = document.getElementById('canvas-scale-lbl');
+      const scaleStr = isZh
+        ? `1 格 = ${q.scale} 單位`
+        : `1 grid = ${q.scale} ${q.scale > 1 ? 'units' : 'unit'}`;
+      canvasScaleLbl.textContent = scaleStr;
+
+      if (q.scale > 1) {
+        scaleBadge.className = 'scale-banner scale-alert';
+        scaleTxt.textContent = isZh
+          ? `⚠️ 注意坐標軸標度：${scaleStr}`
+          : `⚠️ Axis Scale Alert: ${scaleStr}`;
+      } else {
+        scaleBadge.className = 'scale-banner scale-normal';
+        scaleTxt.textContent = isZh
+          ? `📏 坐標軸標度：${scaleStr}`
+          : `📏 Axis Scale: ${scaleStr}`;
+      }
+
+      const l3StepsBox = document.getElementById('l3-steps-box');
+      const coordArea = document.getElementById('coord-input-area');
+      const canvasActBar = document.getElementById('canvas-action-bar');
+
+      if (q.level === 1) {
+        document.getElementById('q-prompt-text').textContent = isZh
+          ? `寫出直角坐標平面上點 ${q.ptName} 的坐標。`
+          : `Write down the coordinates of point ${q.ptName} on the coordinate plane.`;
+        document.getElementById('q-sub-text').textContent = isZh
+          ? '先讀出 x 坐標（橫向），再讀出 y 坐標（直向）。'
+          : 'Read the x-coordinate (horizontal) first, then the y-coordinate (vertical).';
+
+        l3StepsBox.classList.add('hidden');
+        canvasActBar.classList.add('hidden');
+        if (state.locked) {
+          coordArea.classList.add('hidden');
+        } else {
+          coordArea.classList.remove('hidden');
+          syncCoordBoxesUI();
+        }
+      } else if (q.level === 2) {
+        document.getElementById('q-prompt-text').textContent = isZh
+          ? `在直角坐標平面上標出點 ${q.ptName}(${q.ansX}, ${q.ansY})。`
+          : `Plot point ${q.ptName}(${q.ansX}, ${q.ansY}) on the rectangular coordinate plane.`;
+        document.getElementById('q-sub-text').textContent = isZh
+          ? '點擊網格交點放置空心十字準星，然後按「確認標點位置」。'
+          : 'Tap the grid intersection to position the crosshair, then confirm.';
+
+        l3StepsBox.classList.add('hidden');
+        coordArea.classList.add('hidden');
+        if (state.locked) {
+          canvasActBar.classList.add('hidden');
+        } else {
+          canvasActBar.classList.remove('hidden');
+        }
+      } else if (q.level === 3) {
+        document.getElementById('q-prompt-text').textContent = isZh
+          ? `依序標出端點連線，並找出兩線段的交點坐標。`
+          : `Plot the endpoints to draw both segments, then find their intersection coordinates.`;
+        document.getElementById('q-sub-text').textContent = isZh
+          ? '點擊網格即時落點，完成四個端點連線後輸入交點坐標。'
+          : 'Tap grid points to snap endpoints, then enter the integer intersection.';
+
+        l3StepsBox.classList.remove('hidden');
+        canvasActBar.classList.add('hidden');
+
+        const s1 = document.getElementById('l3-step-1');
+        const s2 = document.getElementById('l3-step-2');
+        const s3 = document.getElementById('l3-step-3');
+
+        const s1Done = state.l3FoundA && state.l3FoundB;
+        const s2Done = state.l3FoundC && state.l3FoundD;
+
+        s1.className = `l3-step-pill ${s1Done ? 'done' : 'active'}`;
+        s1.innerHTML = `<span>1. ${isZh ? `標出 ${q.ptA.name}(${q.ptA.x}, ${q.ptA.y}) 與 ${q.ptB.name}(${q.ptB.x}, ${q.ptB.y})` : `Plot ${q.ptA.name}(${q.ptA.x}, ${q.ptA.y}) & ${q.ptB.name}(${q.ptB.x}, ${q.ptB.y})`}</span><span>${s1Done ? '✓' : (state.l3FoundA || state.l3FoundB ? '1/2' : '0/2')}</span>`;
+
+        s2.className = `l3-step-pill ${s2Done ? 'done' : (s1Done ? 'active' : '')}`;
+        s2.innerHTML = `<span>2. ${isZh ? `標出 ${q.ptC.name}(${q.ptC.x}, ${q.ptC.y}) 與 ${q.ptD.name}(${q.ptD.x}, ${q.ptD.y})` : `Plot ${q.ptC.name}(${q.ptC.x}, ${q.ptC.y}) & ${q.ptD.name}(${q.ptD.x}, ${q.ptD.y})`}</span><span>${s2Done ? '✓' : (state.l3FoundC || state.l3FoundD ? '1/2' : '0/2')}</span>`;
+
+        s3.className = `l3-step-pill ${state.locked ? 'done' : (state.l3Step === 3 ? 'active' : '')}`;
+        s3.innerHTML = `<span>3. ${isZh ? '輸入兩線段的交點坐標 (x, y)' : 'Enter intersection coordinates (x, y)'}</span><span>${state.locked ? '✓' : ''}</span>`;
+
+        if (state.l3Step === 3 && !state.locked) {
+          coordArea.classList.remove('hidden');
+          syncCoordBoxesUI();
+        } else {
+          coordArea.classList.add('hidden');
+        }
+      }
+
+      if (!preserveFeedback) {
+        document.getElementById('feedback-box').classList.add('hidden');
+      }
+
+      renderCoordinateSVG();
+    }
+
+    // --- CUSTOM TOUCH KEYPAD ---
+    function renderCustomKeypad() {
+      const container = document.getElementById('keypad-digits');
+      container.innerHTML = '';
+      const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '-', '0', '⌫'];
+      keys.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `k-btn ${k === '-' ? 'sign' : k === '⌫' ? 'back' : ''}`;
+        btn.textContent = k;
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          btn.classList.add('pressed');
+          setTimeout(() => btn.classList.remove('pressed'), 100);
+          handleKeypadInput(k);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function focusCoordBox(which) {
+      if (state.locked) return;
+      state.activeBox = which;
+      syncCoordBoxesUI();
+    }
+
+    function syncCoordBoxesUI() {
+      const bx = document.getElementById('inp-x');
+      const by = document.getElementById('inp-y');
+      bx.value = state.valX;
+      by.value = state.valY;
+      bx.className = `coord-box ${state.activeBox === 'x' ? 'focused' : ''}`;
+      by.className = `coord-box ${state.activeBox === 'y' ? 'focused' : ''}`;
+    }
+
+    function handleKeypadInput(key) {
+      if (state.locked) return;
+      playTone('tap');
+      let cur = state.activeBox === 'x' ? state.valX : state.valY;
+
+      if (key === '⌫') {
+        cur = cur.slice(0, -1);
+      } else if (key === '-') {
+        if (cur.startsWith('-')) cur = cur.slice(1);
+        else cur = '-' + cur;
+      } else {
+        if (cur.length < 4) cur += key;
+      }
+
+      if (state.activeBox === 'x') state.valX = cur;
+      else state.valY = cur;
+      syncCoordBoxesUI();
+    }
+
+    function keypadClear() {
+      if (state.locked) return;
+      playTone('tap');
+      if (state.activeBox === 'x') state.valX = '';
+      else state.valY = '';
+      syncCoordBoxesUI();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('screen-play').classList.contains('hidden')) return;
+      if (state.locked) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          goNextQuestion();
+        }
+        return;
+      }
+      const q = state.questions[state.qIndex];
+      if (!q) return;
+      if (q.level === 1 || (q.level === 3 && state.l3Step === 3)) {
+        if (/^[0-9]$/.test(e.key)) handleKeypadInput(e.key);
+        else if (e.key === '-') handleKeypadInput('-');
+        else if (e.key === 'Backspace') handleKeypadInput('⌫');
+        else if (e.key === 'Tab') {
+          e.preventDefault();
+          focusCoordBox(state.activeBox === 'x' ? 'y' : 'x');
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          submitCoordAnswer();
+        }
+      }
     });
 
-    if (state.finished) {
-      const inter = mathToCanvas(q.target.x, q.target.y, q, side);
-      ctx.strokeStyle = '#d97706';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(inter.px, inter.py); ctx.lineTo(inter.px, origin.py);
-      ctx.moveTo(inter.px, inter.py); ctx.lineTo(origin.px, inter.py);
-      ctx.stroke();
-      ctx.setLineDash([]);
+    // --- COORDINATE SUBMISSION (LEVEL 1 & LEVEL 3 STEP 3) ---
+    function submitCoordAnswer() {
+      if (state.locked) return;
+      const q = state.questions[state.qIndex];
+      const isZh = state.lang === 'zh';
 
-      ctx.font = '24px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('💎', inter.px, inter.py - 15);
+      if (state.valX !== '' && state.valX !== '-' && (state.valY === '' || state.valY === '-')) {
+        state.activeBox = 'y';
+        syncCoordBoxesUI();
+        const by = document.getElementById('inp-y');
+        by.classList.add('shake');
+        setTimeout(() => by.classList.remove('shake'), 280);
+        return;
+      }
+
+      if (state.valX === '' || state.valX === '-' || state.valY === '' || state.valY === '-' || isNaN(Number(state.valX)) || isNaN(Number(state.valY))) {
+        showFeedback('retry', isZh ? '請先完整輸入 x 和 y 坐標！' : 'Please enter both x and y coordinates!', '');
+        return;
+      }
+
+      const ux = Number(state.valX);
+      const uy = Number(state.valY);
+      const isCorrect = ux === q.ansX && uy === q.ansY;
+
+      if (isCorrect) {
+        const pts = state.attempt === 1 ? 10 : 5;
+        state.scores[state.qIndex] = pts;
+        state.locked = true;
+        state.showHintLines = true;
+        playTone('correct');
+        renderCurrentQuestion(true);
+        showFeedback(
+          'correct',
+          isZh ? `答對了！獲得 +${pts} 分` : `Correct! +${pts} pts`,
+          isZh ? `正確坐標為 (${q.ansX}, ${q.ansY})。` : `The coordinates are (${q.ansX}, ${q.ansY}).`,
+          true
+        );
+      } else {
+        playTone('wrong');
+        if (state.attempt === 1) {
+          state.attempt = 2;
+          state.showHintLines = true;
+          renderCoordinateSVG();
+
+          let diag = '';
+          if (ux === q.ansY && uy === q.ansX && q.ansX !== q.ansY) {
+            diag = isZh
+              ? `你把 x 和 y 坐標對調了！記住「先橫後直」：先讀 x 軸（${q.ansX}），再讀 y 軸（${q.ansY}）。`
+              : `You swapped x and y! Remember "horizontal then vertical": x = ${q.ansX}, y = ${q.ansY}.`;
+          } else if (q.ansX === 0 && uy === 0 && ux === q.ansY) {
+            diag = isZh
+              ? `這個點在 y 軸上！在 y 軸上的點 x 坐標必為 0，應寫作 (0, ${q.ansY}) 而不是 (${ux}, 0)。`
+              : `This point lies on the y-axis! Points on the y-axis have x = 0: (0, ${q.ansY}).`;
+          } else if (q.scale > 1 && (ux === q.gx || uy === q.gy)) {
+            diag = isZh
+              ? `請留意坐標軸標度！本題「1 格 = ${q.scale} 單位」，必須將格數乘以 ${q.scale}。`
+              : `Watch the axis scale! Each grid equals ${q.scale} units here.`;
+          } else {
+            diag = isZh
+              ? `已為你顯示紅色／藍色對齊虛線！請沿虛線對照 x 軸與 y 軸刻度，再試一次（答對得 5 分）。`
+              : `Alignment dashed lines are now shown! Check the x-axis and y-axis ticks and try again (5 pts).`;
+          }
+
+          showFeedback(
+            'retry',
+            isZh ? '第一次答錯，看看圖上的虛線提示再試一次！' : 'Not quite! Check the dashed hint lines and try again!',
+            diag,
+            false
+          );
+        } else {
+          // 2nd attempt failed -> lock, clear wrong text, display clean standard solution diagram
+          state.scores[state.qIndex] = 0;
+          state.locked = true;
+          state.showHintLines = true;
+          state.valX = '';
+          state.valY = '';
+          recordMistake(q, `(${ux}, ${uy})`, `(${q.ansX}, ${q.ansY})`);
+          renderCurrentQuestion(true);
+          showFeedback(
+            'wrong',
+            isZh ? '兩次皆錯（0 分）— 標準答案如下' : 'Both attempts incorrect (0 pts) — Standard Solution',
+            isZh
+              ? `正確坐標為 (${q.ansX}, ${q.ansY})。請觀察左圖中清晰標示的基準位置。`
+              : `The correct coordinates are (${q.ansX}, ${q.ansY}). Review the clean diagram on the left.`,
+            true
+          );
+        }
+      }
     }
-  }
 
-  // Hollow Target Crosshair Sight + Axis Alignment Dashed Lines (NO numeric coordinate hint)
-  const isPlotting = (q.mode === 'plot') || (q.mode === 'stage3' && state.s3Step < 4);
-  if (isPlotting || (q.mode === 'plot' && state.finished)) {
-    const sel = mathToCanvas(state.snapped.x, state.snapped.y, q, side);
+    // --- CANVAS PLOTTING SUBMISSION (LEVEL 2) ---
+    function resetCurrentPlot() {
+      if (state.locked) return;
+      playTone('tap');
+      state.plottedPt = null;
+      renderCoordinateSVG();
+    }
 
-    if (state.finished) {
-      ctx.fillStyle = '#059669';
-      ctx.beginPath(); ctx.arc(sel.px, sel.py, 7.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    } else {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(sel.px, sel.py); ctx.lineTo(sel.px, origin.py);
-      ctx.moveTo(sel.px, sel.py); ctx.lineTo(origin.px, sel.py);
-      ctx.stroke();
-      ctx.setLineDash([]);
+    function submitCanvasPlot() {
+      if (state.locked) return;
+      const q = state.questions[state.qIndex];
+      const isZh = state.lang === 'zh';
 
+      if (!state.plottedPt) {
+        showFeedback('retry', isZh ? '請先在左方網格點擊標出點的位置！' : 'Please tap the grid on the left to plot the point first!', '');
+        return;
+      }
+
+      const isCorrect = state.plottedPt.gx === q.gx && state.plottedPt.gy === q.gy;
+      if (isCorrect) {
+        const pts = state.attempt === 1 ? 10 : 5;
+        state.scores[state.qIndex] = pts;
+        state.locked = true;
+        state.showHintLines = true;
+        playTone('correct');
+        renderCurrentQuestion(true);
+        showFeedback(
+          'correct',
+          isZh ? `標點準確！獲得 +${pts} 分` : `Accurate plot! +${pts} pts`,
+          isZh ? `點 ${q.ptName}(${q.ansX}, ${q.ansY}) 位置完全正確！` : `Point ${q.ptName}(${q.ansX}, ${q.ansY}) is plotted accurately!`,
+          true
+        );
+      } else {
+        playTone('wrong');
+        const ux = state.plottedPt.gx * q.scale;
+        const uy = state.plottedPt.gy * q.scale;
+
+        if (state.attempt === 1) {
+          state.attempt = 2;
+          state.showHintLines = true;
+          renderCoordinateSVG();
+
+          let diag = '';
+          if (ux === q.ansY && uy === q.ansX && q.ansX !== q.ansY) {
+            diag = isZh
+              ? `你把 x 和 y 坐標對調了！應先在 x 軸找 ${q.ansX}，再沿直向找 ${q.ansY}。`
+              : `You swapped x and y! Find ${q.ansX} on the x-axis first, then ${q.ansY} vertically.`;
+          } else if (q.ansX === 0 && uy === 0) {
+            diag = isZh
+              ? `點 ${q.ptName}(0, ${q.ansY}) 的 x 坐標為 0，必須標在 y 軸上（而非 x 軸）！`
+              : `Point ${q.ptName}(0, ${q.ansY}) has x = 0, so it must lie on the y-axis!`;
+          } else {
+            diag = isZh
+              ? `請對照準星延伸出的淡色虛線與兩軸刻度，重新點擊正確格點（第二次答對得 5 分）。`
+              : `Check the faint dashed alignment lines against both axes and tap the right grid point (5 pts).`;
+          }
+
+          showFeedback(
+            'retry',
+            isZh ? '位置有偏差，請調整準星再試一次！' : 'Position is off! Adjust your crosshair and try again!',
+            diag,
+            false
+          );
+        } else {
+          // 2nd attempt failed -> lock, discard wrong point, show clean standard point
+          state.scores[state.qIndex] = 0;
+          state.locked = true;
+          state.plottedPt = null;
+          state.showHintLines = true;
+          recordMistake(q, `(${ux}, ${uy})`, `(${q.ansX}, ${q.ansY})`);
+          renderCurrentQuestion(true);
+          showFeedback(
+            'wrong',
+            isZh ? '兩次皆錯（0 分）— 正確位置已顯示' : 'Both attempts incorrect (0 pts) — Correct Position Shown',
+            isZh
+              ? `左圖已用綠色圓點標出 ${q.ptName}(${q.ansX}, ${q.ansY}) 的正確位置。`
+              : `The green dot on the left shows the exact position of ${q.ptName}(${q.ansX}, ${q.ansY}).`,
+            true
+          );
+        }
+      }
+    }
+
+    function showFeedback(type, heading, body, showNext = false) {
+      const box = document.getElementById('feedback-box');
+      box.classList.remove('hidden', 'fb-correct', 'fb-retry', 'fb-wrong');
+      box.classList.add(type === 'correct' ? 'fb-correct' : type === 'retry' ? 'fb-retry' : 'fb-wrong');
+      document.getElementById('fb-icon').textContent = type === 'correct' ? '🎉' : type === 'retry' ? '💡' : '📖';
+      document.getElementById('fb-heading').textContent = heading;
+      document.getElementById('fb-body').textContent = body;
+
+      const nextBtn = document.getElementById('btn-next-q');
+      if (showNext) nextBtn.classList.remove('hidden');
+      else nextBtn.classList.add('hidden');
+    }
+
+    function recordMistake(q, userStr, ansStr) {
+      const isZh = state.lang === 'zh';
+      let title = '';
+      if (q.level === 1) title = isZh ? `第 ${state.qIndex + 1} 題：寫出點 ${q.ptName} 坐標` : `Q${state.qIndex + 1}: Read point ${q.ptName}`;
+      else if (q.level === 2) title = isZh ? `第 ${state.qIndex + 1} 題：標出點 ${q.ptName}(${q.ansX}, ${q.ansY})` : `Q${state.qIndex + 1}: Plot ${q.ptName}(${q.ansX}, ${q.ansY})`;
+      else title = isZh ? `第 ${state.qIndex + 1} 題：求線段交點坐標` : `Q${state.qIndex + 1}: Segment Intersection`;
+
+      state.mistakeRecords.push({
+        title,
+        userStr,
+        ansStr,
+        scale: q.scale
+      });
+    }
+
+    function goNextQuestion() {
+      playTone('tap');
+      if (state.qIndex < state.questions.length - 1) {
+        loadQuestion(state.qIndex + 1);
+      } else {
+        finishChallenge();
+      }
+    }
+
+    // --- ZERO-CLIPPING SQUARE COORDINATE PLANE + ANTI-PEEK CROSSHAIR ---
+    function clampVal(v, minV, maxV) {
+      return Math.max(minV, Math.min(maxV, v));
+    }
+
+    function renderCoordinateSVG() {
+      const frame = document.getElementById('canvas-frame');
+      const q = state.questions[state.qIndex];
+      const isZh = state.lang === 'zh';
+
+      const size = 500;
+      const pad = 62; // Generous 62px padding on all 4 sides -> 100% zero clipping for -5..5 & negative y-axis
+      const minG = -5, maxG = 5;
+      const step = (size - pad * 2) / (maxG - minG);
+      const toX = (gx) => pad + (gx - minG) * step;
+      const toY = (gy) => size - pad - (gy - minG) * step;
+      const ox = toX(0), oy = toY(0);
+
+      let parts = [];
+
+      // Grid lines
+      for (let g = minG; g <= maxG; g++) {
+        const px = toX(g);
+        const py = toY(g);
+        const isAxis = g === 0;
+        parts.push(`<line x1="${px}" y1="${pad}" x2="${px}" y2="${size - pad}" stroke="${isAxis ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAxis ? 2.6 : 1.1}" />`);
+        parts.push(`<line x1="${pad}" y1="${py}" x2="${size - pad}" y2="${py}" stroke="${isAxis ? '#0f172a' : '#e2e8f0'}" stroke-width="${isAxis ? 2.6 : 1.1}" />`);
+      }
+
+      // Axis arrows
+      parts.push(`<polygon points="${size - pad + 13},${oy} ${size - pad + 3},${oy - 5} ${size - pad + 3},${oy + 5}" fill="#0f172a" />`);
+      parts.push(`<polygon points="${ox},${pad - 13} ${ox - 5},${pad - 3} ${ox + 5},${pad - 3}" fill="#0f172a" />`);
+
+      // Tick numbers with white halo
+      for (let g = minG; g <= maxG; g++) {
+        if (g === 0) continue;
+        const px = toX(g);
+        const py = toY(g);
+        const val = g * q.scale;
+        parts.push(`<text x="${px}" y="${oy + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="#475569" class="svg-halo-sm">${val}</text>`);
+        parts.push(`<text x="${ox - 10}" y="${py + 4}" text-anchor="end" font-size="12" font-weight="800" fill="#475569" class="svg-halo-sm">${val}</text>`);
+      }
+
+      // Origin O and Axis Labels x, y
+      parts.push(`<text x="${ox - 10}" y="${oy + 19}" text-anchor="end" font-size="13.5" font-weight="900" fill="#0f172a" class="svg-halo-sm">O</text>`);
+      parts.push(`<text x="${size - pad + 19}" y="${oy + 5}" font-size="16" font-weight="900" font-style="italic" fill="#0284c7">x</text>`);
+      parts.push(`<text x="${ox}" y="${pad - 19}" text-anchor="middle" font-size="16" font-weight="900" font-style="italic" fill="#e11d48">y</text>`);
+
+      // Helper: Draw labeled point with inward boundary clamping
+      const drawLabeledPoint = (gx, gy, labelText, color, showProjLines = false) => {
+        const cx = toX(gx);
+        const cy = toY(gy);
+        if (showProjLines) {
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${oy}" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 3" />`);
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="${ox}" y2="${cy}" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3" />`);
+        }
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="6.8" fill="${color}" stroke="#ffffff" stroke-width="2.4" />`);
+
+        const anchor = gx >= 3 ? 'end' : gx <= -3 ? 'start' : (gx < 0 ? 'end' : 'start');
+        const dx = anchor === 'start' ? 11 : -11;
+        const dy = gy >= 4 ? 22 : gy <= -4 ? -12 : (gy < 0 ? 21 : -12);
+        const tx = clampVal(cx + dx, anchor === 'start' ? 16 : 82, anchor === 'start' ? size - 82 : size - 16);
+        const ty = clampVal(cy + dy, 22, size - 14);
+
+        parts.push(`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="14" font-weight="900" fill="${color}" class="svg-halo">${labelText}</text>`);
+      };
+
+      // Helper: Hollow Crosshair Reticle + Faint Alignment Dashed Lines (STRICTLY NO COORDINATE NUMBERS!)
+      const drawHollowReticle = (gx, gy, color = '#0284c7', isPreview = false) => {
+        const cx = toX(gx);
+        const cy = toY(gy);
+        const op = isPreview ? '0.55' : '0.95';
+        // Faint alignment dashed lines extending to both axes
+        parts.push(`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${oy}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 3" opacity="${op}" />`);
+        parts.push(`<line x1="${cx}" y1="${cy}" x2="${ox}" y2="${cy}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 3" opacity="${op}" />`);
+        // Hollow ring + thin crosshair lines
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="${color}" stroke-width="2.4" opacity="${op}" />`);
+        parts.push(`<line x1="${cx - 14}" y1="${cy}" x2="${cx + 14}" y2="${cy}" stroke="${color}" stroke-width="1.6" opacity="${op}" />`);
+        parts.push(`<line x1="${cx}" y1="${cy - 14}" x2="${cx}" y2="${cy + 14}" stroke="${color}" stroke-width="1.6" opacity="${op}" />`);
+      };
+
+      // Render Question-Specific Elements
+      if (q.level === 1) {
+        const lbl = state.locked ? `${q.ptName}(${q.ansX}, ${q.ansY})` : q.ptName;
+        drawLabeledPoint(q.gx, q.gy, lbl, '#0284c7', state.showHintLines);
+      } else if (q.level === 2) {
+        if (state.locked) {
+          // Clean standard solution point
+          drawLabeledPoint(q.gx, q.gy, `${q.ptName}(${q.ansX}, ${q.ansY})`, '#059669', true);
+        } else {
+          if (state.plottedPt) {
+            drawHollowReticle(state.plottedPt.gx, state.plottedPt.gy, '#0284c7', false);
+          }
+          if (state.hoverGrid && (!state.plottedPt || state.hoverGrid.gx !== state.plottedPt.gx || state.hoverGrid.gy !== state.plottedPt.gy)) {
+            drawHollowReticle(state.hoverGrid.gx, state.hoverGrid.gy, '#64748b', true);
+          }
+        }
+      } else if (q.level === 3) {
+        // Draw validated endpoints & segments
+        if (state.l3FoundA) drawLabeledPoint(q.ptA.gx, q.ptA.gy, `A(${q.ptA.x}, ${q.ptA.y})`, '#0284c7', false);
+        if (state.l3FoundB) drawLabeledPoint(q.ptB.gx, q.ptB.gy, `B(${q.ptB.x}, ${q.ptB.y})`, '#0284c7', false);
+        if (state.l3FoundA && state.l3FoundB) {
+          parts.push(`<line x1="${toX(q.ptA.gx)}" y1="${toY(q.ptA.gy)}" x2="${toX(q.ptB.gx)}" y2="${toY(q.ptB.gy)}" stroke="#0284c7" stroke-width="3.6" />`);
+        }
+
+        if (state.l3FoundC) drawLabeledPoint(q.ptC.gx, q.ptC.gy, `C(${q.ptC.x}, ${q.ptC.y})`, '#e11d48', false);
+        if (state.l3FoundD) drawLabeledPoint(q.ptD.gx, q.ptD.gy, `D(${q.ptD.x}, ${q.ptD.y})`, '#e11d48', false);
+        if (state.l3FoundC && state.l3FoundD) {
+          parts.push(`<line x1="${toX(q.ptC.gx)}" y1="${toY(q.ptC.gy)}" x2="${toX(q.ptD.gx)}" y2="${toY(q.ptD.gy)}" stroke="#e11d48" stroke-width="3.6" />`);
+        }
+
+        // Brief red flash if student tapped wrong grid point during Step 1 or Step 2
+        if (state.l3ErrorFlash && !state.locked) {
+          const ex = toX(state.l3ErrorFlash.gx);
+          const ey = toY(state.l3ErrorFlash.gy);
+          parts.push(`<circle cx="${ex}" cy="${ey}" r="10" fill="rgba(225,29,72,0.22)" stroke="#e11d48" stroke-width="2.5" />`);
+          parts.push(`<line x1="${ex - 6}" y1="${ey - 6}" x2="${ex + 6}" y2="${ey + 6}" stroke="#e11d48" stroke-width="2.5" />`);
+          parts.push(`<line x1="${ex + 6}" y1="${ey - 6}" x2="${ex - 6}" y2="${ey + 6}" stroke="#e11d48" stroke-width="2.5" />`);
+        }
+
+        // Hover hollow reticle while plotting endpoints (Steps 1 & 2)
+        if (!state.locked && state.l3Step < 3 && state.hoverGrid) {
+          const col = state.l3Step === 1 ? '#0284c7' : '#e11d48';
+          drawHollowReticle(state.hoverGrid.gx, state.hoverGrid.gy, col, true);
+        }
+
+        // Intersection highlight (after 1st wrong hint OR final locked solution)
+        if (state.showHintLines || state.locked) {
+          const ixPx = toX(q.interGx);
+          const iyPx = toY(q.interGy);
+          parts.push(`<line x1="${ixPx}" y1="${iyPx}" x2="${ixPx}" y2="${oy}" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" />`);
+          parts.push(`<line x1="${ixPx}" y1="${iyPx}" x2="${ox}" y2="${iyPx}" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" />`);
+          if (state.locked) {
+            drawLabeledPoint(q.interGx, q.interGy, `(${q.ansX}, ${q.ansY})`, '#059669', false);
+          }
+        }
+      }
+
+      frame.innerHTML = `<svg id="coord-svg" viewBox="0 0 ${size} ${size}">${parts.join('')}</svg>`;
+
+      // Bind interactive pointer events for Level 2 & Level 3 Steps 1–2
+      const svgEl = document.getElementById('coord-svg');
+      if (!state.locked && (q.level === 2 || (q.level === 3 && state.l3Step < 3))) {
+        const getGridFromEvent = (e) => {
+          const rect = svgEl.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const svgX = ((clientX - rect.left) / rect.width) * size;
+          const svgY = ((clientY - rect.top) / rect.height) * size;
+          const gx = clampVal(Math.round((svgX - pad) / step + minG), minG, maxG);
+          const gy = clampVal(Math.round((size - pad - svgY) / step + minG), minG, maxG);
+          return { gx, gy };
+        };
+
+        svgEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse') {
+            state.hoverGrid = getGridFromEvent(e);
+            renderCoordinateSVG();
+          }
+        });
+
+        svgEl.addEventListener('pointerleave', () => {
+          if (state.hoverGrid) {
+            state.hoverGrid = null;
+            renderCoordinateSVG();
+          }
+        });
+
+        svgEl.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const pt = getGridFromEvent(e);
+          handleCanvasSnapClick(pt.gx, pt.gy);
+        });
+      }
+    }
+
+    // --- STRICT ENDPOINT VALIDATION FOR LEVEL 3 & SNAPPING FOR LEVEL 2 ---
+    function handleCanvasSnapClick(gx, gy) {
+      const q = state.questions[state.qIndex];
+      const isZh = state.lang === 'zh';
+
+      if (q.level === 2) {
+        playTone('tap');
+        state.plottedPt = { gx, gy };
+        state.hoverGrid = null;
+        renderCoordinateSVG();
+        return;
+      }
+
+      if (q.level === 3 && state.l3Step < 3) {
+        state.l3ErrorFlash = null;
+        const tappedX = gx * q.scale;
+        const tappedY = gy * q.scale;
+
+        if (state.l3Step === 1) {
+          // Check against A or B (in either order)
+          if (!state.l3FoundA && gx === q.ptA.gx && gy === q.ptA.gy) {
+            state.l3FoundA = true;
+            playTone('tap');
+          } else if (!state.l3FoundB && gx === q.ptB.gx && gy === q.ptB.gy) {
+            state.l3FoundB = true;
+            playTone('tap');
+          } else if ((state.l3FoundA && gx === q.ptA.gx && gy === q.ptA.gy) || (state.l3FoundB && gx === q.ptB.gx && gy === q.ptB.gy)) {
+            return;
+          } else {
+            // Wrong endpoint tapped -> flash red marker + clear diagnostic message, DO NOT advance!
+            playTone('wrong');
+            const missing = !state.l3FoundA ? q.ptA : q.ptB;
+            state.l3ErrorFlash = { gx, gy };
+            renderCoordinateSVG();
+            showFeedback(
+              'retry',
+              isZh
+                ? `點錯位置了！你點了 (${tappedX}, ${tappedY})`
+                : `Wrong spot! You tapped (${tappedX}, ${tappedY})`,
+              isZh
+                ? `請準確標出 ${missing.name}(${missing.x}, ${missing.y})（先找 x = ${missing.x}，再找 y = ${missing.y}）。`
+                : `Please plot ${missing.name}(${missing.x}, ${missing.y}) accurately (x = ${missing.x}, y = ${missing.y}).`,
+              false
+            );
+            return;
+          }
+
+          document.getElementById('feedback-box').classList.add('hidden');
+          if (state.l3FoundA && state.l3FoundB) {
+            state.l3Step = 2;
+            playTone('correct');
+          }
+          renderCurrentQuestion(true);
+        } else if (state.l3Step === 2) {
+          // Check against C or D (in either order)
+          if (!state.l3FoundC && gx === q.ptC.gx && gy === q.ptC.gy) {
+            state.l3FoundC = true;
+            playTone('tap');
+          } else if (!state.l3FoundD && gx === q.ptD.gx && gy === q.ptD.gy) {
+            state.l3FoundD = true;
+            playTone('tap');
+          } else if ((state.l3FoundC && gx === q.ptC.gx && gy === q.ptC.gy) || (state.l3FoundD && gx === q.ptD.gx && gy === q.ptD.gy)) {
+            return;
+          } else {
+            playTone('wrong');
+            const missing = !state.l3FoundC ? q.ptC : q.ptD;
+            state.l3ErrorFlash = { gx, gy };
+            renderCoordinateSVG();
+            showFeedback(
+              'retry',
+              isZh
+                ? `點錯位置了！你點了 (${tappedX}, ${tappedY})`
+                : `Wrong spot! You tapped (${tappedX}, ${tappedY})`,
+              isZh
+                ? `請準確標出 ${missing.name}(${missing.x}, ${missing.y})（先找 x = ${missing.x}，再找 y = ${missing.y}）。`
+                : `Please plot ${missing.name}(${missing.x}, ${missing.y}) accurately (x = ${missing.x}, y = ${missing.y}).`,
+              false
+            );
+            return;
+          }
+
+          document.getElementById('feedback-box').classList.add('hidden');
+          if (state.l3FoundC && state.l3FoundD) {
+            state.l3Step = 3;
+            playTone('correct');
+          }
+          renderCurrentQuestion(true);
+        }
+      }
+    }
+
+    // --- SUMMARY & LOGIN-FREE PNG CERTIFICATE ---
+    function finishChallenge() {
+      state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const randHex = Math.floor(1000 + Math.random() * 9000);
+      state.verifyCode = `#8A-${randHex}`;
+
+      document.getElementById('screen-play').classList.add('hidden');
+      document.getElementById('live-score-pill').classList.add('hidden');
+      document.getElementById('screen-summary').classList.remove('hidden');
+      document.getElementById('mistake-list').classList.add('hidden');
+
+      renderSummaryScreen();
+    }
+
+    function formatDuration(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderSummaryScreen() {
+      const isZh = state.lang === 'zh';
+      const earned = state.scores.reduce((sum, s) => sum + (s || 0), 0);
+      const maxTotal = state.questions.length * 10;
+      const ratio = earned / maxTotal;
+
+      document.getElementById('sum-stars').textContent = ratio >= 0.85 ? '⭐⭐⭐' : ratio >= 0.5 ? '⭐⭐' : '⭐';
+      document.getElementById('sum-title').textContent = isZh ? '挑戰完成！' : 'Challenge Complete!';
+      document.getElementById('sum-sub').textContent = I18N[state.lang].appTitle;
+      document.getElementById('sum-score').textContent = `${earned} / ${maxTotal}`;
+      document.getElementById('sum-time').textContent = formatDuration(state.elapsedSec);
+      document.getElementById('sum-code').textContent = state.verifyCode;
+
+      const mBtn = document.getElementById('btn-toggle-mistakes');
+      mBtn.textContent = isZh
+        ? `📋 錯題重溫 (${state.mistakeRecords.length})`
+        : `📋 Mistakes (${state.mistakeRecords.length})`;
+    }
+
+    function toggleMistakeList() {
+      const list = document.getElementById('mistake-list');
+      const isZh = state.lang === 'zh';
+      if (!list.classList.contains('hidden')) {
+        list.classList.add('hidden');
+        return;
+      }
+      list.classList.remove('hidden');
+      if (state.mistakeRecords.length === 0) {
+        list.innerHTML = `<div style="text-align:center;padding:12px;color:#059669;font-weight:800;">🎉 ${isZh ? '全對零錯題，表現完美！' : 'Zero mistakes! Perfect score!'}</div>`;
+      } else {
+        list.innerHTML = state.mistakeRecords.map(m => `
+          <div class="mistake-item">
+            <div style="font-weight:900;color:#881337;margin-bottom:3px;">${m.title}</div>
+            <div style="color:#475569;">${isZh ? '你的作答' : 'Your Answer'}: <strong>${m.userStr}</strong> &nbsp;|&nbsp; ${isZh ? '正確答案' : 'Correct'}: <strong style="color:#059669;">${m.ansStr}</strong></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function downloadCertificatePNG() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 460;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 800, 460);
+
+      // Outer Card
+      ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#0284c7';
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.arc(sel.px, sel.py, 10, 0, Math.PI * 2);
+      ctx.roundRect(24, 24, 752, 412, 24);
+      ctx.fill();
       ctx.stroke();
 
+      // Header Banner
+      ctx.fillStyle = '#0284c7';
       ctx.beginPath();
-      ctx.moveTo(sel.px - 15, sel.py); ctx.lineTo(sel.px - 6, sel.py);
-      ctx.moveTo(sel.px + 6, sel.py); ctx.lineTo(sel.px + 15, sel.py);
-      ctx.moveTo(sel.px, sel.py - 15); ctx.lineTo(sel.px, sel.py - 6);
-      ctx.moveTo(sel.px, sel.py + 6); ctx.lineTo(sel.px, sel.py + 15);
+      ctx.roundRect(24, 24, 752, 86, [24, 24, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('直角坐標系簡介 • 成績證明圖卡', 400, 78);
+
+      const earned = state.scores.reduce((sum, s) => sum + (s || 0), 0);
+      const maxTotal = state.questions.length * 10;
+      const ratio = earned / maxTotal;
+      const stars = ratio >= 0.85 ? '★ ★ ★' : ratio >= 0.5 ? '★ ★ ☆' : '★ ☆ ☆';
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(stars, 400, 168);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(`${earned} / ${maxTotal}`, 400, 240);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 22px sans-serif';
+      const modeName = state.mode === 'all' ? '全套挑戰 (20 題)' : `第 ${state.mode} 關獨立練習`;
+      ctx.fillText(`挑戰項目：${modeName}   |   完成時間：${formatDuration(state.elapsedSec)}`, 400, 300);
+
+      // Verification Code Pill
+      ctx.fillStyle = '#ecfdf5';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(250, 334, 300, 52, 14);
+      ctx.fill();
       ctx.stroke();
-      ctx.restore();
+
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText(`驗證碼：${state.verifyCode}`, 400, 368);
+
+      const link = document.createElement('a');
+      link.download = `Coordinate_System_${state.verifyCode.replace('#', '')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     }
-  }
-}
 
-function drawMarker(px, py, label, color, shape) {
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3;
-  if (shape === 'cross') {
-    ctx.beginPath();
-    ctx.moveTo(px - 6, py - 6); ctx.lineTo(px + 6, py + 6);
-    ctx.moveTo(px + 6, py - 6); ctx.lineTo(px - 6, py + 6);
-    ctx.stroke();
-  } else {
-    ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-  }
-  ctx.font = 'bold 12px sans-serif';
-  const tw = ctx.measureText(label).width;
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.fillRect(px + 7, py - 17, tw + 6, 16);
-  ctx.fillStyle = color;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, px + 10, py - 9);
-  ctx.restore();
-}
-
-function drawArrowHead(x, y, angle, color) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(angle);
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(0, 0); ctx.lineTo(-9, -5); ctx.lineTo(-9, 5);
-  ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-
-function drawDashedArrow(x1, y1, x2, y2, color) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3;
-  ctx.setLineDash([6, 4]);
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  ctx.setLineDash([]);
-  drawArrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1), color);
-  ctx.restore();
-}
-
-// --- CERTIFICATE (MAX 200 POINTS, NO STUDENT INFO) ---
-function renderCertificate() {
-  const c = document.getElementById('certificate-canvas');
-  const cx = c.getContext('2d');
-  const isZh = state.lang === 'zh';
-
-  const grad = cx.createLinearGradient(0, 0, 900, 500);
-  grad.addColorStop(0, '#f0f9ff');
-  grad.addColorStop(1, '#e0f2fe');
-  cx.fillStyle = grad;
-  cx.fillRect(0, 0, 900, 500);
-
-  cx.strokeStyle = '#0284c7';
-  cx.lineWidth = 10;
-  cx.strokeRect(18, 18, 864, 464);
-
-  cx.fillStyle = '#0284c7';
-  cx.fillRect(30, 30, 840, 82);
-  cx.fillStyle = '#ffffff';
-  cx.font = '900 28px sans-serif';
-  cx.textAlign = 'center';
-  cx.fillText(isZh ? '直角坐標系簡介 • 成績結算卡' : 'Introduction to Rectangular Coordinate System • Report', 450, 80);
-
-  // Main Score & Stars Box (Out of 200)
-  cx.fillStyle = '#ffffff';
-  cx.beginPath(); cx.roundRect(60, 134, 780, 125, 16); cx.fill();
-  cx.strokeStyle = '#0284c7'; cx.lineWidth = 3; cx.stroke();
-
-  cx.textAlign = 'center';
-  cx.fillStyle = '#0284c7';
-  cx.font = 'bold 16px sans-serif';
-  cx.fillText(isZh ? '總得分 Total Score' : 'Total Score', 280, 168);
-
-  cx.fillStyle = state.score >= 160 ? '#059669' : (state.score >= 100 ? '#0284c7' : '#e11d48');
-  cx.font = '900 50px sans-serif';
-  cx.fillText(`${state.score} / 200`, 280, 228);
-
-  cx.strokeStyle = '#e2e8f0';
-  cx.lineWidth = 2;
-  cx.beginPath(); cx.moveTo(470, 152); cx.lineTo(470, 240); cx.stroke();
-
-  cx.fillStyle = '#64748b';
-  cx.font = 'bold 16px sans-serif';
-  cx.fillText(isZh ? '星級評定 Rating' : 'Star Rating', 645, 168);
-
-  const stars = state.score >= 180 ? '⭐⭐⭐' : (state.score >= 120 ? '⭐⭐' : '⭐');
-  cx.font = '38px sans-serif';
-  cx.fillText(stars, 645, 224);
-
-  // 3 Level Cards (80 / 80 / 40)
-  const labels = isZh
-    ? ['第 1 關：寫點（讀坐標）', '第 2 關：標點（點擊定位）', '第 3 關：海盜尋寶連線']
-    : ['Level 1: Write Coords', 'Level 2: Plot Points', 'Level 3: Treasure Hunt'];
-  const maxPts = [80, 80, 40];
-  for (let i = 0; i < 3; i++) {
-    const bx = 60 + i * 266;
-    cx.fillStyle = '#ffffff';
-    cx.beginPath(); cx.roundRect(bx, 280, 248, 92, 12); cx.fill();
-    cx.strokeStyle = '#cbd5e1'; cx.lineWidth = 1.5; cx.stroke();
-
-    cx.textAlign = 'center';
-    cx.fillStyle = '#475569';
-    cx.font = 'bold 15px sans-serif';
-    cx.fillText(labels[i], bx + 124, 314);
-
-    cx.fillStyle = '#0f172a';
-    cx.font = '900 26px sans-serif';
-    cx.fillText(`${state.stageScores[i]} / ${maxPts[i]}`, bx + 124, 352);
-  }
-
-  // Footer: Completion Time & Dynamic Verification Code
-  const end = state.endTime || new Date();
-  const start = state.startTime || end;
-  const sec = Math.max(1, Math.round((end - start) / 1000));
-  const minStr = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-  const dateStr = end.toLocaleString('zh-HK', { hour12: false });
-  const hash = `#RCS-${(state.score * 17 + sec * 3).toString(16).toUpperCase().padStart(4, '0')}-${end.getFullYear()}`;
-
-  cx.fillStyle = '#334155';
-  cx.font = 'bold 15px sans-serif';
-  cx.textAlign = 'left';
-  cx.fillText((isZh ? '完成時間：' : 'Completion Time: ') + minStr + '   (' + dateStr + ')', 62, 418);
-
-  cx.textAlign = 'right';
-  cx.fillStyle = '#0284c7';
-  cx.font = '900 16px monospace';
-  cx.fillText((isZh ? '驗證碼: ' : 'Verify ID: ') + hash, 838, 418);
-
-  cx.textAlign = 'center';
-  cx.fillStyle = '#64748b';
-  cx.font = '13px sans-serif';
-  cx.fillText(isZh ? '系統自動生成成績憑證 • 直角坐標系簡介' : 'Auto-generated Score Certificate • Introduction to Rectangular Coordinate System', 450, 456);
-}
-
-function downloadCert() {
-  const c = document.getElementById('certificate-canvas');
-  const link = document.createElement('a');
-  link.download = `Coordinate_Score_${state.score}_of_200.png`;
-  link.href = c.toDataURL('image/png');
-  link.click();
-}
-
-function renderReviewList() {
-  const list = document.getElementById('review-list');
-  list.innerHTML = '';
-  const isZh = state.lang === 'zh';
-
-  state.questions.forEach((q, i) => {
-    const log = state.logs[i] || {
-      qNum: q.id,
-      titleZh: q.titleZh,
-      titleEn: q.titleEn,
-      userAns: isZh ? '未作答' : 'Skipped',
-      correctAns: `(${q.target.x}, ${q.target.y})`,
-      earned: 0
+    window.onload = () => {
+      applyTranslations();
+      renderHomeLevels();
     };
-    const bg = log.earned === 10 ? '#d1fae5;color:#065f46' : (log.earned === 5 ? '#fef3c7;color:#92400e' : '#ffe4e6;color:#9f1239');
-    const div = document.createElement('div');
-    div.className = 'review-item';
-    div.innerHTML = `
-      <div>
-        <div style="font-weight:800;margin-bottom:3px;">Q${log.qNum}. ${isZh ? log.titleZh : log.titleEn}</div>
-        <div style="color:#475569;">
-          ${isZh ? '你的作答' : 'Your Answer'}: <strong>${log.userAns}</strong> &nbsp;|&nbsp;
-          ${isZh ? '標準答案' : 'Correct'}: <strong style="color:#059669;">${log.correctAns}</strong>
-        </div>
-      </div>
-      <span style="padding:4px 9px;border-radius:8px;font-weight:800;background:${bg};white-space:nowrap;">
-        +${log.earned} / 10
-      </span>
-    `;
-    list.appendChild(div);
-  });
-}
-
-function toggleReview() {
-  const list = document.getElementById('review-list');
-  const arr = document.getElementById('rev-arrow');
-  const hidden = list.classList.toggle('hidden');
-  arr.textContent = hidden ? '▶' : '▼';
-}
-
-window.onload = () => {
-  applyLanguage();
-};
-</script>
+  </script>
 </body>
 </html>
